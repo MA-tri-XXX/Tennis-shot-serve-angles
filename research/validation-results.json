@@ -1,0 +1,378 @@
+{
+  "scope": "Numerical research checks; no measured shot/player validation",
+  "independent": [
+    {
+      "spec": {
+        "height": 0.5,
+        "speed": 32,
+        "elevation": 12,
+        "topspin": 1800,
+        "sidespin": -1500
+      },
+      "landingErrorM": 7.970112230153896e-8,
+      "timeErrorS": 3.1838520708760143e-9
+    },
+    {
+      "spec": {
+        "height": 0.5,
+        "speed": 32,
+        "elevation": 12,
+        "topspin": 1800,
+        "sidespin": 0
+      },
+      "landingErrorM": 3.5984193402782694e-8,
+      "timeErrorS": 1.4127393699325808e-9
+    },
+    {
+      "spec": {
+        "height": 0.5,
+        "speed": 32,
+        "elevation": 12,
+        "topspin": 1800,
+        "sidespin": 1500
+      },
+      "landingErrorM": 7.970112230153896e-8,
+      "timeErrorS": 3.1838520708760143e-9
+    },
+    {
+      "spec": {
+        "height": 1.2,
+        "speed": 32,
+        "elevation": 12,
+        "topspin": 1800,
+        "sidespin": -1500
+      },
+      "landingErrorM": 5.663671102012633e-8,
+      "timeErrorS": 2.244502583792496e-9
+    },
+    {
+      "spec": {
+        "height": 1.2,
+        "speed": 32,
+        "elevation": 12,
+        "topspin": 1800,
+        "sidespin": 0
+      },
+      "landingErrorM": 6.245948824812331e-8,
+      "timeErrorS": 2.456720382681965e-9
+    },
+    {
+      "spec": {
+        "height": 1.2,
+        "speed": 32,
+        "elevation": 12,
+        "topspin": 1800,
+        "sidespin": 1500
+      },
+      "landingErrorM": 5.663671102012633e-8,
+      "timeErrorS": 2.244502583792496e-9
+    },
+    {
+      "spec": {
+        "height": 3,
+        "speed": 32,
+        "elevation": 12,
+        "topspin": 1800,
+        "sidespin": -1500
+      },
+      "landingErrorM": 3.699198759395126e-8,
+      "timeErrorS": 1.4801684322662823e-9
+    },
+    {
+      "spec": {
+        "height": 3,
+        "speed": 32,
+        "elevation": 12,
+        "topspin": 1800,
+        "sidespin": 0
+      },
+      "landingErrorM": 4.6003975739949965e-8,
+      "timeErrorS": 1.8480306174240013e-9
+    },
+    {
+      "spec": {
+        "height": 3,
+        "speed": 32,
+        "elevation": 12,
+        "topspin": 1800,
+        "sidespin": 1500
+      },
+      "landingErrorM": 3.699198759395126e-8,
+      "timeErrorS": 1.4801684322662823e-9
+    }
+  ],
+  "results": [
+    {
+      "mode": "rally",
+      "x": 0,
+      "y": -11.885,
+      "shots": 1661,
+      "core": 463,
+      "sideLeftM": 0.4207144758185972,
+      "sideRightM": 0.4207144758185972,
+      "leftBearing": -0.3227079870066839,
+      "rightBearing": 0.3227079870066839,
+      "aroundPostShots": 0,
+      "position": {
+        "x": 0,
+        "y": 11.885,
+        "outer": -1.2669983429496972,
+        "inner": -0.8751672948284459,
+        "value": -0.9731250568587587,
+        "status": "conditional",
+        "hasCore": true,
+        "extremeWeight": 0.25,
+        "threats": 1661,
+        "receiver": {
+          "reaction": 0.25,
+          "acceleration": 3,
+          "maxSpeed": 4.5,
+          "reach": 0.75,
+          "minContactHeight": 0.15,
+          "maxContactHeight": 2.5
+        },
+        "certified": false
+      },
+      "elapsedMs": 187.35260000000005
+    },
+    {
+      "mode": "rally",
+      "x": -3,
+      "y": -6,
+      "shots": 2942,
+      "core": 693,
+      "sideLeftM": 0.9370507767478982,
+      "sideRightM": 1.2600098387276137,
+      "leftBearing": -0.15936805959312894,
+      "rightBearing": 0.7753108714996655,
+      "aroundPostShots": 0,
+      "position": {
+        "x": 1.3500000000000003,
+        "y": 11.885,
+        "outer": -1.9149170441208843,
+        "inner": -1.2937845409982942,
+        "value": -1.4490676667789417,
+        "status": "conditional",
+        "hasCore": true,
+        "extremeWeight": 0.25,
+        "threats": 2942,
+        "receiver": {
+          "reaction": 0.25,
+          "acceleration": 3,
+          "maxSpeed": 4.5,
+          "reach": 0.75,
+          "minContactHeight": 0.15,
+          "maxContactHeight": 2.5
+        },
+        "certified": false
+      },
+      "elapsedMs": 205.75490000000013
+    },
+    {
+      "mode": "rally",
+      "x": 3,
+      "y": -6,
+      "shots": 2942,
+      "core": 693,
+      "sideLeftM": 1.2600098387276137,
+      "sideRightM": 0.9370507767478982,
+      "leftBearing": -0.7753108714996655,
+      "rightBearing": 0.15936805959312894,
+      "aroundPostShots": 0,
+      "position": {
+        "x": -1.3499999999999994,
+        "y": 11.885,
+        "outer": -1.9149170441208847,
+        "inner": -1.2937845409982942,
+        "value": -1.4490676667789417,
+        "status": "conditional",
+        "hasCore": true,
+        "extremeWeight": 0.25,
+        "threats": 2942,
+        "receiver": {
+          "reaction": 0.25,
+          "acceleration": 3,
+          "maxSpeed": 4.5,
+          "reach": 0.75,
+          "minContactHeight": 0.15,
+          "maxContactHeight": 2.5
+        },
+        "certified": false
+      },
+      "elapsedMs": 191.04480000000012
+    },
+    {
+      "mode": "rally",
+      "x": -8.5,
+      "y": -0.5,
+      "shots": 6454,
+      "core": 1250,
+      "sideLeftM": 0.40117110908020226,
+      "sideRightM": 0.6642787322769823,
+      "leftBearing": 0.3433574448740846,
+      "rightBearing": 1.5306517613682455,
+      "aroundPostShots": 4881,
+      "position": {
+        "status": "unresolved",
+        "reason": "no-contact-window",
+        "x": null,
+        "y": 11.885,
+        "receiver": {
+          "reaction": 0.25,
+          "acceleration": 3,
+          "maxSpeed": 4.5,
+          "reach": 0.75,
+          "minContactHeight": 0.15,
+          "maxContactHeight": 2.5
+        }
+      },
+      "elapsedMs": 747.3526000000002
+    },
+    {
+      "mode": "rally",
+      "x": 8.5,
+      "y": -0.5,
+      "shots": 6454,
+      "core": 1250,
+      "sideLeftM": 0.6642787322769823,
+      "sideRightM": 0.40117110908020226,
+      "leftBearing": -1.5306517613682455,
+      "rightBearing": -0.3433574448740846,
+      "aroundPostShots": 4881,
+      "position": {
+        "status": "unresolved",
+        "reason": "no-contact-window",
+        "x": null,
+        "y": 11.885,
+        "receiver": {
+          "reaction": 0.25,
+          "acceleration": 3,
+          "maxSpeed": 4.5,
+          "reach": 0.75,
+          "minContactHeight": 0.15,
+          "maxContactHeight": 2.5
+        }
+      },
+      "elapsedMs": 822.6642000000002
+    },
+    {
+      "mode": "rally",
+      "x": 0,
+      "y": -0.34,
+      "shots": 10651,
+      "core": 1258,
+      "sideLeftM": 0.5384677025365101,
+      "sideRightM": 0.5384677025365101,
+      "leftBearing": -1.4521255952022902,
+      "rightBearing": 1.4521255952022902,
+      "aroundPostShots": 0,
+      "position": {
+        "x": 0,
+        "y": 11.885,
+        "outer": -3.3542001127535572,
+        "inner": -3.183865189600587,
+        "value": -3.2264489203888296,
+        "status": "conditional",
+        "hasCore": true,
+        "extremeWeight": 0.25,
+        "threats": 10651,
+        "receiver": {
+          "reaction": 0.25,
+          "acceleration": 3,
+          "maxSpeed": 4.5,
+          "reach": 0.75,
+          "minContactHeight": 0.15,
+          "maxContactHeight": 2.5
+        },
+        "certified": false
+      },
+      "elapsedMs": 1296.2697999999996
+    },
+    {
+      "mode": "serve",
+      "x": -1,
+      "y": -12.55,
+      "shots": 878,
+      "core": 232,
+      "sideLeftM": null,
+      "sideRightM": 1.0138613011124988,
+      "leftBearing": 0.052838591943395914,
+      "rightBearing": 0.3606148767669544,
+      "aroundPostShots": 0,
+      "position": {
+        "x": 3.2499999999999973,
+        "y": 11.885,
+        "outer": -0.8807868293302465,
+        "inner": -0.6422546051366822,
+        "value": -0.7018876611850733,
+        "status": "conditional",
+        "hasCore": true,
+        "extremeWeight": 0.25,
+        "threats": 878,
+        "receiver": {
+          "reaction": 0.25,
+          "acceleration": 3,
+          "maxSpeed": 4.5,
+          "reach": 0.75,
+          "minContactHeight": 0.15,
+          "maxContactHeight": 2.5
+        },
+        "certified": false
+      },
+      "elapsedMs": 120.25959999999941
+    },
+    {
+      "mode": "serve",
+      "x": 1,
+      "y": -12.55,
+      "shots": 878,
+      "core": 232,
+      "sideLeftM": 1.0138613011124988,
+      "sideRightM": null,
+      "leftBearing": -0.3606148767669544,
+      "rightBearing": -0.052838591943395914,
+      "aroundPostShots": 0,
+      "position": {
+        "x": -3.250000000000001,
+        "y": 11.885,
+        "outer": -0.8807868293302474,
+        "inner": -0.6422546051366831,
+        "value": -0.7018876611850742,
+        "status": "conditional",
+        "hasCore": true,
+        "extremeWeight": 0.25,
+        "threats": 878,
+        "receiver": {
+          "reaction": 0.25,
+          "acceleration": 3,
+          "maxSpeed": 4.5,
+          "reach": 0.75,
+          "minContactHeight": 0.15,
+          "maxContactHeight": 2.5
+        },
+        "certified": false
+      },
+      "elapsedMs": 100.47190000000046
+    }
+  ],
+  "sensitivity": [
+    {
+      "cd": 0.45,
+      "shots": 1652,
+      "leftM": 0.4540997735097232,
+      "rightM": 0.4540997735097232
+    },
+    {
+      "cd": 0.51,
+      "shots": 1661,
+      "leftM": 0.4207144758185972,
+      "rightM": 0.4207144758185972
+    },
+    {
+      "cd": 0.65,
+      "shots": 1589,
+      "leftM": 1.1714240668004656,
+      "rightM": 1.1714240668004656
+    }
+  ]
+}

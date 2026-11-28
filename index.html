@@ -22,6 +22,14 @@ svg{overflow:hidden;width:100%;max-width:300px;display:block;margin:0 auto;touch
 .legend{display:flex;justify-content:center;gap:14px;margin-top:8px;font-size:11px;color:#9fb3c8;flex-wrap:wrap}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
 .bar{display:inline-block;width:9px;height:5px;margin-right:5px;vertical-align:middle;background:#fac775}
+
+.model-controls{text-align:center;margin:6px 0;font-size:12px;color:#cfe0ee}
+.model-controls label{display:inline-flex;align-items:center;gap:5px}
+.model-status{max-width:420px;margin:8px auto 0;font-size:12px;line-height:1.4;color:#bed0df;text-align:center;min-height:2.8em}
+details{max-width:420px;margin:8px auto;font-size:12px;line-height:1.45;color:#bed0df}
+details label{display:block;margin:8px 0}input[type=range]{vertical-align:middle;width:110px}
+svg{max-width:min(300px,calc((100svh - 180px)*0.5731))}
+@media(max-height:560px){svg{max-width:210px}}
 </style>
 </head>
 <body>
@@ -31,18 +39,23 @@ svg{overflow:hidden;width:100%;max-width:300px;display:block;margin:0 auto;touch
 <button id="btnRally" type="button">Розыгрыш</button>
 <button id="btnServe" type="button">Подача</button>
 </div>
-<svg id="court" viewBox="0 0 284.55 496.55">
+<div class="model-controls"><label><input id="physical" type="checkbox" checked> Физическая модель · эксперимент</label></div>
+<svg role="img" aria-label="Корт, траектории и позиция игрока" id="court" viewBox="0 0 284.55 496.55">
 <text x="142.275" y="35" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1.5" fill="#ffffff" opacity="0.35" transform="rotate(180 142.275 35)">CITY TENNIS CENTRE</text>
 <text x="142.275" y="463" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1.5" fill="#ffffff" opacity="0.35">CITY TENNIS CENTRE</text>
-<rect x="60" y="70" width="164.55" height="356.55" fill="#1f75b3" stroke="#ffffff" stroke-width="1.8"/>
-<line x1="80.55" y1="70" x2="80.55" y2="426.55" stroke="#ffffff" stroke-width="1.4"/>
-<line x1="204" y1="70" x2="204" y2="426.55" stroke="#ffffff" stroke-width="1.4"/>
-<line x1="80.55" y1="152.275" x2="204" y2="152.275" stroke="#ffffff" stroke-width="1.1"/>
-<line x1="80.55" y1="344.275" x2="204" y2="344.275" stroke="#ffffff" stroke-width="1.1"/>
-<line x1="142.275" y1="152.275" x2="142.275" y2="344.275" stroke="#ffffff" stroke-width="1.1"/>
-<line x1="142.275" y1="70" x2="142.275" y2="78" stroke="#ffffff" stroke-width="1.1"/>
-<line x1="142.275" y1="418.55" x2="142.275" y2="426.55" stroke="#ffffff" stroke-width="1.1"/>
-<g id="net">
+<rect x="60" y="70" width="164.55" height="356.55" fill="#1f75b3"/>
+<rect data-marking="doubles-left" x="60" y="70" width="0.75" height="356.55" fill="#fff"/>
+<rect data-marking="doubles-right" x="223.8" y="70" width="0.75" height="356.55" fill="#fff"/>
+<rect data-marking="baseline-top" x="60" y="70" width="164.55" height="1.5" fill="#fff"/>
+<rect data-marking="baseline-bottom" x="60" y="425.05" width="164.55" height="1.5" fill="#fff"/>
+<rect data-marking="singles-left" x="80.55" y="70" width="0.75" height="356.55" fill="#fff"/>
+<rect data-marking="singles-right" x="203.25" y="70" width="0.75" height="356.55" fill="#fff"/>
+<rect data-marking="service-top" x="80.55" y="152.275" width="123.45" height="0.75" fill="#fff"/>
+<rect data-marking="service-bottom" x="80.55" y="343.525" width="123.45" height="0.75" fill="#fff"/>
+<rect data-marking="centre-service" x="141.9" y="152.275" width="0.75" height="192" fill="#fff"/>
+<rect data-marking="centre-mark-top" x="141.9" y="71.5" width="0.75" height="1.5" fill="#fff"/>
+<rect data-marking="centre-mark-bottom" x="141.9" y="423.55" width="0.75" height="1.5" fill="#fff"/>
+<g id="net" transform="translate(142.275 0) scale(1.103275862 1) translate(-142 0)">
 <rect x="55" y="244.275" width="174" height="8" fill="#e9eef2" opacity="0.92"/>
 <line x1="55" y1="252.275" x2="229" y2="252.275" stroke="#04213a" stroke-width="1" opacity="0.45"/>
 <g stroke="#8b98a3" stroke-width="0.5" opacity="0.6">
@@ -50,9 +63,12 @@ svg{overflow:hidden;width:100%;max-width:300px;display:block;margin:0 auto;touch
 <line x1="55" y1="246.275" x2="229" y2="246.275"/><line x1="55" y1="248.275" x2="229" y2="248.275"/><line x1="55" y1="250.275" x2="229" y2="250.275"/>
 </g>
 <line x1="55" y1="244.275" x2="229" y2="244.275" stroke="#04213a" stroke-width="1.4"/>
-<rect x="51" y="240.275" width="4" height="16" rx="1" fill="#2c2c2a"/>
-<rect x="229" y="240.275" width="4" height="16" rx="1" fill="#2c2c2a"/>
 </g>
+<g id="singlesSticks" fill="#2c2c2a"><rect data-support-x="-6.399" x="45.165" y="246.775" width="2.25" height="3"/><rect data-support-x="6.399" x="237.135" y="246.775" width="2.25" height="3"/><rect data-support-x="-5.029" x="66.2775" y="246.775" width="1.125" height="3"/><rect data-support-x="5.029" x="217.1475" y="246.775" width="1.125" height="3"/></g>
+<g id="landingDots" pointer-events="none"></g>
+<path id="innerLeft" fill="none" stroke="#71c9f5" stroke-width="1.5" stroke-dasharray="3 2"/>
+<path id="innerRight" fill="none" stroke="#71c9f5" stroke-width="1.5" stroke-dasharray="3 2"/>
+<circle id="geometryPosition" r="3" fill="none" stroke="white" opacity="0.65"/>
 <polygon id="zone" points="0,0 0,0 0,0 0,0 0,0" fill="#fac775" fill-opacity="0.2"/>
 <path id="lineBL" d="M0,0 L0,0" fill="none" stroke="#fac775" stroke-width="1.3"/>
 <path id="lineBR" d="M0,0 L0,0" fill="none" stroke="#fac775" stroke-width="1.3"/>
@@ -89,13 +105,331 @@ svg{overflow:hidden;width:100%;max-width:300px;display:block;margin:0 auto;touch
 <div class="legend">
 <span><span class="dot" style="background:#E24B4A"></span>соперник</span>
 <span><span class="dot" style="background:#3DBE5A"></span>ваша позиция</span>
-<span><span class="bar"></span>зона приёма</span>
+<span id="zoneLegend"><span class="bar"></span>найденные крайние</span>
+<span id="coreLegend" style="color:#71c9f5">пунктир — с запасом</span>
 </div>
+<div class="model-status" id="modelStatus" role="status" aria-live="polite"></div>
+<details><summary>Модель и профили игроков</summary>
+<p>Оранжевые линии — самые крайние из найденных траекторий. Голубые — крайние при более узких параметрах удара и запасе 20 см над сеткой и 30 см до линий. Это сценарии, а не статистическая вероятность. Точки — найденные места первого отскока.</p>
+<p>Белый пунктир и кружок — геометрическая биссектриса по направлениям на крайние попадания, с ориентиром на заднюю линию. Зелёная ракетка — расчётная позиция по времени перехвата: на задней линии или в области поиска по глубине. Удары заранее не выбираются.</p>
+<label>Учёт крайних ударов <input id="riskWeight" type="range" min="0" max="100" value="25"> <output id="riskValue">25%</output></label>
+<fieldset><legend>Возможности соперника</legend>
+<label>Набор параметров <select id="opponentPreset"><option value="wide">Широкий диапазон · условный</option><option value="limited">Умеренные пределы · условные</option><option value="custom">Свои ограничения</option></select></label>
+<label>Контакт не ниже, м <input id="opponentMinHeight" type="number" min="0.5" max="3" step="0.1" value="0.5" inputmode="decimal"></label>
+<label>Контакт не выше, м <input id="opponentMaxHeight" type="number" min="0.5" max="3" step="0.1" value="3" inputmode="decimal"></label>
+<label>Удар в розыгрыше до, км/ч <input id="opponentRallySpeed" type="number" min="28.8" max="158.4" step="0.1" value="158.4" inputmode="decimal"></label>
+<label>Подача до, км/ч <input id="opponentServeSpeed" type="number" min="28.8" max="216" step="0.1" value="216" inputmode="decimal"></label>
+<label>Верхнее вращение до, об/мин <input id="opponentTopspin" type="number" min="0" max="3000" step="100" value="3000" inputmode="numeric"></label>
+<label>Обратное вращение до, об/мин <input id="opponentBackspin" type="number" min="0" max="1200" step="100" value="1200" inputmode="numeric"></label>
+<label>Боковое вращение до, об/мин <input id="opponentSidespin" type="number" min="0" max="2000" step="100" value="2000" inputmode="numeric"></label>
+<p>Эти ограничения сужают исследуемый набор, не задают тип следующего удара. Проверяются дискретные значения: промежуточные удары могут быть пропущены. Для подачи исследованы высоты 0,5; 1,2; 1,8; 2,2; 2,6; 3 м, включая низкий контакт. Это отдельные отсчёты, не полный диапазон всех возможных ударов.</p>
+</fieldset>
+<fieldset><legend>Возможности принимающего</legend>
+<label><input id="searchDepth" type="checkbox"> Искать позицию также по глубине корта</label>
+<p>По умолчанию поиск идёт на задней линии. При включении проверяется область от 2 до 16 м от сетки; результат — лучший найденный в этой области, не доказанный глобальный оптимум.</p>
+<label>Набор параметров <select id="receiverPreset"><option value="base">Исходные · условные</option><option value="slower">Меньшая подвижность · условная</option><option value="faster">Большая подвижность · условная</option><option value="custom">Свои параметры</option></select></label>
+<label>Реакция, с <input id="reactionTime" type="range" min="0.1" max="0.6" step="0.05" value="0.25"> <output id="reactionValue">0.25</output></label>
+<label>Скорость игрока, м/с <input id="playerSpeed" type="range" min="2" max="7" step="0.5" value="4.5"> <output id="speedValue">4.5</output></label>
+<label>Ускорение, м/с² <input id="playerAcceleration" type="number" min="0.5" max="8" step="0.1" value="3" inputmode="decimal"></label>
+<label>Досягаемость ракеткой, м <input id="playerReach" type="number" min="0" max="1.5" step="0.05" value="0.75" inputmode="decimal"></label>
+<label>Высота перехвата от, м <input id="contactMinHeight" type="number" min="0.05" max="4" step="0.05" value="0.15" inputmode="decimal"></label>
+<label>Высота перехвата до, м <input id="contactMaxHeight" type="number" min="0.05" max="4" step="0.05" value="2.5" inputmode="decimal"></label>
+</fieldset>
+<p>Параметры игроков и покрытия условные. Исходная сетка высот: розыгрыш и подача 0,5–3 м. Профиль соперника может её сузить. Пределы не доказаны для всех возможных ударов. В розыгрыше учтён обход стоек. Касания сетки и ветер пока исключены. Проверки на реальных ударах ещё не было.</p>
+</details>
 </div>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script id="physics-core">/* Source for the inline kernel in index.html. No runtime dependency/build required.
+   SI units. x across court, y toward receiver, net y=0, z upwards.
+   Finite sampled scenarios: NOT certified global extrema or probabilities. */
+const TennisPhysics = (() => {
+  'use strict';
+  const C = Object.freeze({g:9.81, mass:0.057, radius:0.0335, rho:1.21,
+    cd:0.51, liftSlope:0.6, liftCap:0.35, halfWidth:4.115, halfLength:11.885,
+    service:6.4, doublesWidth:10.97, supportOffset:0.914, support:5.029, netPost:6.399,
+    netCentre:0.914, netSupport:1.07, postRadius:0.075, stickRadius:0.0375, postProtrusion:0.025,
+    lineWidth:0.05, baselineWidth:0.1, centreMarkLength:0.1});
+  function courtMarkings(){
+    const w=C.lineWidth,b=C.baselineWidth,d=C.doublesWidth/2,l=C.halfLength,s=C.halfWidth;
+    return [
+      {id:'doubles-left',x:-d,y:-l,width:w,height:2*l},
+      {id:'doubles-right',x:d-w,y:-l,width:w,height:2*l},
+      {id:'baseline-top',x:-d,y:-l,width:2*d,height:b},
+      {id:'baseline-bottom',x:-d,y:l-b,width:2*d,height:b},
+      {id:'singles-left',x:-s,y:-l,width:w,height:2*l},
+      {id:'singles-right',x:s-w,y:-l,width:w,height:2*l},
+      {id:'service-top',x:-s,y:-C.service,width:2*s,height:w},
+      {id:'service-bottom',x:-s,y:C.service-w,width:2*s,height:w},
+      {id:'centre-service',x:-w/2,y:-C.service,width:w,height:2*C.service},
+      {id:'centre-mark-top',x:-w/2,y:-l+b,width:w,height:C.centreMarkLength},
+      {id:'centre-mark-bottom',x:-w/2,y:l-b-C.centreMarkLength,width:w,height:C.centreMarkLength}
+    ];
+  }
+  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const sub=(a,b)=>a.map((x,i)=>x-b[i]);
+  const norm=a=>Math.hypot(...a);
+  const lerp=(a,b,f)=>a.map((x,i)=>x+(b[i]-x)*f);
+  function derivative(s,w,opt={}) {
+    const v=s.slice(3), speed=norm(v);
+    const k=(opt.rho??C.rho)*Math.PI*C.radius*C.radius/(2*C.mass);
+    const d=-k*(opt.cd??C.cd)*speed;
+    const wxv=cross(w,v), wn=norm(wxv);
+    // Only spin transverse to the airflow produces Magnus force. This avoids a
+    // finite-force discontinuity as the spin axis approaches the velocity axis.
+    const cl=Math.min(opt.liftCap??C.liftCap,(opt.liftSlope??C.liftSlope)*C.radius*wn/Math.max(speed*speed,1e-18));
+    const l=wn>1e-12?k*cl*speed*speed/wn:0;
+    return [...v,d*v[0]+l*wxv[0],d*v[1]+l*wxv[1],d*v[2]+l*wxv[2]-(opt.g??C.g)];
+  }
+  function step(s,w,dt,opt={}) {
+    const k1=derivative(s,w,opt),k2=derivative(s.map((x,i)=>x+dt*k1[i]/2),w,opt);
+    const k3=derivative(s.map((x,i)=>x+dt*k2[i]/2),w,opt),k4=derivative(s.map((x,i)=>x+dt*k3[i]),w,opt);
+    return s.map((x,i)=>x+dt*(k1[i]+2*k2[i]+2*k3[i]+k4[i])/6);
+  }
+  function rebound(s,w,{restitution=0.72,friction=0.55}={}) {
+    if(!(restitution>=0&&restitution<=1&&friction>=0))throw Error('Invalid surface');
+    const r=C.radius,kappa=2/3; // hollow rigid sphere approximation, not calibrated court
+    const slip=[s[3]-r*w[1],s[4]+r*w[0]],u=norm(slip);
+    const j=Math.min(u/(1+1/kappa),friction*(1+restitution)*Math.max(0,-s[5]));
+    const impulse=slip.map(x=>u>1e-12?-j*x/u:0);
+    return {state:[s[0],s[1],r,s[3]+impulse[0],s[4]+impulse[1],-restitution*s[5]],
+      spin:[w[0]+impulse[1]/(kappa*r),w[1]-impulse[0]/(kappa*r),w[2]]};
+  }
+  function integrate(spec,opt={}) {
+    const dt=opt.dt??1/180;
+    if(!(dt>0&&dt<=0.05)||!Number.isFinite(dt))throw Error('Invalid time step');
+    if(![spec.height,spec.speed,spec.elevation,spec.topspin??0,spec.sidespin??0].every(Number.isFinite)
+      ||spec.height<=C.radius||spec.speed<=0)throw Error('Invalid launch');
+    const a=spec.elevation*Math.PI/180;
+    let s=[0,0,spec.height,0,spec.speed*Math.cos(a),spec.speed*Math.sin(a)];
+    let w=[-(spec.topspin??0)*Math.PI/30,0,(spec.sidespin??0)*Math.PI/30],t=0,first=null;
+    const points=[{t,s:s.slice(),after:false}];
+    let bounced=false;
+    while(t<6) {
+      let next=step(s,w,dt,opt),h=dt;
+      if(next[2]<=C.radius) {
+        let lo=0,hi=dt;
+        for(let i=0;i<24;i++){const m=(lo+hi)/2;if(step(s,w,m,opt)[2]>C.radius)lo=m;else hi=m;}
+        h=(lo+hi)/2;next=step(s,w,h,opt);next[2]=C.radius;
+        t+=h;points.push({t,s:next.slice(),after:bounced});
+        if(bounced)break;
+        first={t,s:next.slice(),index:points.length-1};
+        const b=rebound(next,w,opt);s=b.state;w=b.spin;bounced=true;
+        // Preserve the discontinuity: no interpolation of velocities across impact.
+        points.push({t,s:s.slice(),after:true});continue;
+      }
+      s=next;t+=h;points.push({t,s:s.slice(),after:bounced});
+      if(!s.every(Number.isFinite))throw Error('Nonfinite trajectory');
+    }
+    return {spec,points,first,dt};
+  }
+  function netHeight(x) {return C.netCentre+(C.netSupport-C.netCentre)*Math.min(1,Math.abs(x)/C.support);}
+  // Closest distance between two 3D segments; Ericson's clamped segment solution.
+  function segmentDistance(p1,q1,p2,q2) {
+    const d1=sub(q1,p1),d2=sub(q2,p2),r=sub(p1,p2),a=dot(d1,d1),e=dot(d2,d2),f=dot(d2,r);
+    let s=0,t=0;
+    if(a<=1e-18&&e<=1e-18)return norm(r);
+    if(a<=1e-18)t=clamp(f/e,0,1);
+    else {const c=dot(d1,r);if(e<=1e-18)s=clamp(-c/a,0,1);
+      else {const b=dot(d1,d2),den=a*e-b*b;s=den>1e-18?clamp((b*f-c*e)/den,0,1):0;
+        t=(b*s+f)/e;if(t<0){t=0;s=clamp(-c/a,0,1);}else if(t>1){t=1;s=clamp((b-c)/a,0,1);}}}
+    return norm(sub(p1.map((x,i)=>x+s*d1[i]),p2.map((x,i)=>x+t*d2[i])));
+  }
+  function rotate(s,yaw,origin) {
+    const c=Math.cos(yaw),d=Math.sin(yaw);
+    return [origin.x+s[0]*c+s[1]*d,origin.y-s[0]*d+s[1]*c,s[2],s[3]*c+s[4]*d,-s[3]*d+s[4]*c,s[5]];
+  }
+  function assess(base,yaw,origin,mode,netMargin=0,lineMargin=0) {
+    if(!base.first)return null;
+    const landing=rotate(base.first.s,yaw,origin);
+    let left=-C.halfWidth,right=C.halfWidth,far=C.halfLength;
+    if(mode==='serve'){far=C.service;if(origin.x<0)left=0;else right=0;}
+    const eps=1e-8;
+    if(landing[0]<left+lineMargin-eps||landing[0]>right-lineMargin+eps
+      ||landing[1]<lineMargin-eps||landing[1]>far-lineMargin+eps)return null;
+    // Doubles net with singles sticks. All contacts are excluded (including legal net cords).
+    const top=[[-C.netPost,0,C.netSupport],[-C.support,0,C.netSupport],[0,0,C.netCentre],
+      [C.support,0,C.netSupport],[C.netPost,0,C.netSupport]];
+    const poles=[[-C.netPost,C.postRadius],[C.netPost,C.postRadius],[-C.support,C.stickRadius],[C.support,C.stickRadius]];
+    const radius=C.radius+netMargin;
+    let previous=rotate(base.points[0].s,yaw,origin),crossing=null,clearance=Infinity;
+    for(let i=1;i<=base.first.index;i++) {
+      const node=base.points[i],p=rotate(node.s,yaw,origin);
+      if(previous[1]<=0&&p[1]>0) {
+        if(crossing)return null; // recrossing not included in this prototype
+        const f=-previous[1]/(p[1]-previous[1]),s=lerp(previous,p,f);
+        if(mode==='serve'&&Math.abs(s[0])>C.support-C.radius)return null;
+        if(Math.abs(s[0])<=C.netPost&&s[2]<=netHeight(s[0]))return null;
+        crossing={s,t:base.points[i-1].t+(node.t-base.points[i-1].t)*f,aroundPost:Math.abs(s[0])>C.netPost};
+      }
+      if(previous[1]>0&&p[1]<=0)return null;
+      if(Math.min(previous[1],p[1])<=radius+0.075&&Math.max(previous[1],p[1])>=-radius-0.075){
+        for(let j=1;j<top.length;j++)clearance=Math.min(clearance,
+          segmentDistance(previous.slice(0,3),p.slice(0,3),top[j-1],top[j])-C.radius);
+        for(const [x,r] of poles)clearance=Math.min(clearance,
+          segmentDistance(previous.slice(0,3),p.slice(0,3),[x,0,0],[x,0,C.netSupport+C.postProtrusion])-r-C.radius);
+        if(clearance<netMargin-1e-8)return null;
+      }
+      previous=p;
+    }
+    if(!crossing)return null;
+    return {base,yaw,origin,landing,time:base.first.t,crossing,netClearance:clearance,
+      bearing:Math.atan2(landing[0]-origin.x,landing[1]-origin.y),core:false};
+  }
+  const PROFILES = Object.freeze({
+    rally:{heights:[0.5,1.2,2.2,3],speeds:[8,14,22,32,44],elevations:[-25,-10,0,12,25,45,65]},
+    serve:{heights:[2.2,2.6,3],speeds:[20,30,40,50,60],elevations:[-18,-10,-4,2,10]}
+  });
+  const SPINS=[[0,0],[3000,0],[-1200,0],[1800,-1500],[1800,1500],[0,-2000],[0,2000]];
+  // Additive low-contact search, retaining every original overarm scenario.
+  const LOW_SERVE=Object.freeze({heights:[0.5,1.2,1.8],speeds:[8,14,20,30],elevations:[12,25,40,55]});
+  // Numerical scenario bounds, not age/skill classifications or empirical percentiles.
+  const DEFAULT_OPPONENT=Object.freeze({minHeight:0.5,maxHeight:3,rallyMaxSpeed:44,serveMaxSpeed:60,
+    maxTopspin:3000,maxBackspin:1200,maxSidespin:2000});
+  const DEFAULT_RECEIVER=Object.freeze({reaction:0.25,acceleration:3,maxSpeed:4.5,reach:0.75,
+    minContactHeight:0.15,maxContactHeight:2.5});
+  function opponentProfile(input={}) {
+    const p={...DEFAULT_OPPONENT,...input};
+    if(!Object.keys(DEFAULT_OPPONENT).every(k=>Number.isFinite(p[k]))||p.minHeight<0.5||p.maxHeight>3||p.minHeight>p.maxHeight
+      ||p.rallyMaxSpeed<8||p.rallyMaxSpeed>44||p.serveMaxSpeed<8||p.serveMaxSpeed>60
+      ||p.maxTopspin<0||p.maxTopspin>3000||p.maxBackspin<0||p.maxBackspin>1200||p.maxSidespin<0||p.maxSidespin>2000)
+      throw Error('Invalid opponent profile');
+    return p;
+  }
+  function receiverProfile(input={}) {
+    const p={...DEFAULT_RECEIVER,...input};
+    if(!Object.keys(DEFAULT_RECEIVER).every(k=>Number.isFinite(p[k]))||p.reaction<0||p.acceleration<=0||p.maxSpeed<=0||p.reach<0
+      ||p.minContactHeight<C.radius||p.maxContactHeight>4||p.minContactHeight>p.maxContactHeight)
+      throw Error('Invalid receiver profile');
+    return p;
+  }
+  function availableLaunch(spec,mode,profile) {
+    const top=spec.topspin??0,side=spec.sidespin??0;
+    return spec.height>=profile.minHeight&&spec.height<=profile.maxHeight
+      &&spec.speed<=profile[mode==='serve'?'serveMaxSpeed':'rallyMaxSpeed']
+      &&top<=profile.maxTopspin&&-top<=profile.maxBackspin&&Math.abs(side)<=profile.maxSidespin;
+  }
+  function catalogue(mode,opt={}) {
+    const p=PROFILES[mode];if(!p)throw Error('Unknown mode');const out=[];
+    for(const grid of mode==='serve'?[p,LOW_SERVE]:[p])
+    for(const height of grid.heights)for(const speed of grid.speeds)for(const elevation of grid.elevations)
+      for(const [topspin,sidespin] of SPINS){
+        const b=integrate({height,speed,elevation,topspin,sidespin},opt);if(b.first)out.push(b);
+      }
+    return out;
+  }
+  function boundaryYaws(base,origin,mode,lineMargin=0) {
+    const [lx,ly]=base.first.s,R=Math.hypot(lx,ly),phi=Math.atan2(lx,ly),out=[];
+    if(R<1e-9)return out;
+    let xs=[-C.halfWidth+lineMargin,C.halfWidth-lineMargin],far=C.halfLength;
+    if(mode==='serve'){far=C.service;xs=origin.x<0?[lineMargin,C.halfWidth-lineMargin]:[-C.halfWidth+lineMargin,-lineMargin];}
+    for(const x of xs){const v=(x-origin.x)/R;if(Math.abs(v)<=1){const a=Math.asin(v);out.push(a-phi,Math.PI-a-phi,-Math.PI-a-phi);}}
+    for(const y of [lineMargin,far-lineMargin]){const v=(y-origin.y)/R;if(Math.abs(v)<=1){const a=Math.acos(v);out.push(a-phi,-a-phi);}}
+    return out.filter(a=>Math.abs(a)<Math.PI/2);
+  }
+  function coreLaunch(spec,mode) {
+    // Scenario assumption only: narrower launch bounds + larger safety margins, NOT probability.
+    return mode==='serve'?((spec.height>=2.2&&spec.speed>=30&&spec.speed<=50)||(spec.height<=1.8&&spec.speed>=14&&spec.speed<=30))&&Math.abs(spec.sidespin)<=1500
+      :spec.height<=2.2&&spec.speed>=14&&spec.speed<=32&&Math.abs(spec.sidespin)<=1500;
+  }
+  function generate(origin,mode,bases,opt={}) {
+    if(![origin.x,origin.y].every(Number.isFinite)||origin.y>=-C.radius)throw Error('Contact must precede net');
+    if(!['rally','serve'].includes(mode))throw Error('Unknown mode');
+    const angleStep=opt.angleStep??4,netMargin=opt.netMargin??0.2,lineMargin=opt.lineMargin??0.3;
+    if(!(angleStep>=0.25&&angleStep<=15&&netMargin>=0&&lineMargin>=0&&lineMargin<1))throw Error('Invalid grid/margins');
+    const opponent=opponentProfile(opt.opponent),shots=[],seen=new Set();let attempts=0,launches=0;
+    for(let k=0;k<bases.length;k++){
+      const base=bases[k];
+      if(!availableLaunch(base.spec,mode,opponent))continue;
+      launches++;
+      const yaws=[];for(let a=-88;a<=88+1e-8;a+=angleStep)yaws.push(a*Math.PI/180);
+      yaws.push(0,...boundaryYaws(base,origin,mode),...boundaryYaws(base,origin,mode,lineMargin));
+      yaws.sort((a,b)=>a-b);
+      let lastYaw=null,lastShot=null;
+      const consider=(yaw)=>{
+        attempts++;const shot=assess(base,yaw,origin,mode);
+        if(shot){const key=k+':'+yaw.toFixed(9);if(!seen.has(key)){
+          seen.add(key);shot.core=coreLaunch(base.spec,mode)&&!!assess(base,yaw,origin,mode,netMargin,lineMargin);shots.push(shot);}}
+        return shot;
+      };
+      for(const yaw of yaws){const shot=consider(yaw);
+        // Refine valid/invalid transitions. Interior disconnected pockets can still be missed.
+        if(lastYaw!==null&&!!shot!==!!lastShot){let a=lastYaw,b=yaw,validA=!!lastShot;
+          for(let j=0;j<7;j++){const m=(a+b)/2,mid=consider(m);if(!!mid===validA)a=m;else b=m;}}
+        lastYaw=yaw;lastShot=shot;
+      }
+    }
+    const core=shots.filter(s=>s.core);
+    function extreme(set){if(!set.length)return null;return {left:set.reduce((a,b)=>a.bearing<b.bearing?a:b),right:set.reduce((a,b)=>a.bearing>b.bearing?a:b)};}
+    function sideMinimum(side){const target=side*C.halfWidth,at=shots.filter(s=>Math.abs(s.landing[0]-target)<1e-6);
+      return at.length?at.reduce((a,b)=>a.landing[1]<b.landing[1]?a:b):null;}
+    return {shots,core,outer:extreme(shots),inner:extreme(core),sideLeft:sideMinimum(-1),sideRight:sideMinimum(1),
+      attempts,launches,opponent,certified:false,mode,origin,netMargin,lineMargin,angleStep};
+  }
+  function movementTime(distance,{acceleration=3,maxSpeed=4.5,reach=0.75,reaction=0.25}={}) {
+    if(!(acceleration>0&&maxSpeed>0&&reach>=0&&reaction>=0)||![distance,acceleration,maxSpeed,reach,reaction].every(Number.isFinite))throw Error('Invalid movement');
+    const d=Math.max(0,distance-reach),dRamp=maxSpeed*maxSpeed/(2*acceleration);
+    return reaction+(d<=dRamp?Math.sqrt(2*d/acceleration):maxSpeed/acceleration+(d-dRamp)/maxSpeed);
+  }
+  function opportunities(shot,mode,stride=0.08,profile={}) {
+    const receiver=receiverProfile(profile);
+    if(!Number.isFinite(stride)||stride<=0)throw Error('Invalid contact sampling');
+    const out=[];let last=-Infinity;
+    for(const n of shot.base.points){
+      if(n.t-last<stride||mode==='serve'&&!n.after)continue;
+      // Fixed time sampling independent of receiver height: restricting a profile
+      // must not introduce previously unsampled contact times and improve coverage.
+      last=n.t;
+      const s=rotate(n.s,shot.yaw,shot.origin);
+      if(s[1]>=0.3&&s[2]>=receiver.minContactHeight&&s[2]<=receiver.maxContactHeight)out.push([s[0],s[1],n.t]);
+    }
+    return out;
+  }
+  function recommend(result,opt={}) {
+    const receiver=receiverProfile(opt);
+    const weight=opt.extremeWeight??0.25,y=opt.depth??C.halfLength;
+    if(!(weight>=0&&weight<=1&&y>=0.5&&y<=20))throw Error('Invalid positioning');
+    const searchDepth=opt.searchDepth??false;
+    if(typeof searchDepth!=='boolean'||searchDepth&&(y<2||y>16))throw Error('Invalid depth search');
+    if(!result.shots.length)return null;
+    const threats=result.shots.map(s=>({points:opportunities(s,result.mode,opt.stride??0.08,receiver),core:s.core}));
+    // An empty admissible contact window is an unreturnable sampled shot, not silently dropped.
+    if(threats.some(s=>!s.points.length))return {status:'unresolved',reason:'no-contact-window',x:null,y,receiver};
+    const hasCore=threats.some(s=>s.core);
+    function score(x,depth){let outer=Infinity,inner=Infinity;
+      for(const shot of threats){let best=-Infinity;
+        for(const p of shot.points)best=Math.max(best,p[2]-movementTime(Math.hypot(x-p[0],depth-p[1]),receiver));
+        outer=Math.min(outer,best);if(shot.core)inner=Math.min(inner,best);
+      }
+      return {x,y:depth,outer,inner:hasCore?inner:null,value:hasCore?(1-weight)*inner+weight*outer:outer};
+    }
+    let best=null;
+    function add(x,depth=y){const s=score(x,depth);if(!best||s.value>best.value+1e-9||Math.abs(s.value-best.value)<1e-9&&
+      (Math.abs(depth-y)<Math.abs(best.y-y)-1e-9||Math.abs(depth-best.y)<1e-9&&Math.abs(x)<Math.abs(best.x)))best=s;}
+    for(let x=-9;x<=9.001;x+=0.5)add(x);
+    const centre=best.x;for(let x=Math.max(-9,centre-0.5);x<=Math.min(9,centre+0.5)+1e-8;x+=0.05)add(x);
+    const fixedDepth={...best};
+    if(searchDepth){
+      // Retain the complete fixed-depth result as a witness: extension cannot worsen its score.
+      for(let depth=2;depth<=16;depth+=2)for(let x=-9;x<=9.001;x+=0.5)add(x,depth);
+      const anchor={...best};
+      for(let depth=Math.max(2,anchor.y-1);depth<=Math.min(16,anchor.y+1)+1e-8;depth+=.25)
+        for(let x=Math.max(-9,anchor.x-.5);x<=Math.min(9,anchor.x+.5)+1e-8;x+=.1)add(x,depth);
+    }
+    return {...best,status:'conditional',hasCore,extremeWeight:weight,threats:threats.length,receiver,
+      searchDepth,fixedDepth,searchRegion:searchDepth?{minX:-9,maxX:9,minY:2,maxY:16}:null,certified:false};
+  }
+  return {C,courtMarkings,PROFILES,LOW_SERVE,SPINS,DEFAULT_OPPONENT,DEFAULT_RECEIVER,opponentProfile,receiverProfile,availableLaunch,
+    derivative,step,rebound,integrate,netHeight,segmentDistance,rotate,
+    assess,catalogue,boundaryYaws,generate,movementTime,opportunities,recommend};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=TennisPhysics;
+</script>
+<script defer src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
 (function(){
-if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();}
+function initTelegram(){if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();}}
+if(window.Telegram&&window.Telegram.WebApp)initTelegram();else window.addEventListener('load',initTelegram,{once:true});
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(function(){});}
 var svg=document.getElementById('court');
 var opponent=document.getElementById('opponent');
@@ -128,6 +462,8 @@ else{arr[i].style.display='none';}
 }
 function exitPoint(u){var t=Infinity;if(u[1]>0)t=Math.min(t,(VIEW_H-py)/u[1]);if(u[0]>0)t=Math.min(t,(VIEW_W-px)/u[0]);if(u[0]<0)t=Math.min(t,(0-px)/u[0]);return [px+u[0]*t,py+u[1]*t];}
 function update(){
+if(physicalEnabled()){physicalUpdate();return;}
+legacyPrepare();
 // В розыгрыше отступ растёт линейно с расстоянием соперника от сетки: у сетки ×1, на задней линии ×2, дальше — пропорционально
 var NET_MARGIN=mode==='rally'?NET_MARGIN_RALLY*(1+Math.max(0,netY-py)/(netY-topBaselineY)):NET_MARGIN_SERVE;
 var touchY=netY+NET_MARGIN;
@@ -179,11 +515,163 @@ function svgPoint(e){
 var r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;
 return [(e.clientX-r.left)/r.width*vb.width,(e.clientY-r.top)/r.height*vb.height];
 }
+// BEGIN PHYSICS UI
+// Inline controller; maintenance source: research/ui.js.
+var physical=document.getElementById('physical');
+var status=document.getElementById('modelStatus');
+var innerLeft=document.getElementById('innerLeft'),innerRight=document.getElementById('innerRight');
+var dots=document.getElementById('landingDots'),geometryPosition=document.getElementById('geometryPosition');
+var risk=document.getElementById('riskWeight'),reaction=document.getElementById('reactionTime'),speed=document.getElementById('playerSpeed');
+var opponentPreset=document.getElementById('opponentPreset'),receiverPreset=document.getElementById('receiverPreset');
+var opponentFields={minHeight:'opponentMinHeight',maxHeight:'opponentMaxHeight',rallyMaxSpeed:'opponentRallySpeed',serveMaxSpeed:'opponentServeSpeed',
+  maxTopspin:'opponentTopspin',maxBackspin:'opponentBackspin',maxSidespin:'opponentSidespin'};
+var receiverFields={reaction:'reactionTime',maxSpeed:'playerSpeed',acceleration:'playerAcceleration',reach:'playerReach',
+  minContactHeight:'contactMinHeight',maxContactHeight:'contactMaxHeight'};
+var opponentPresets={wide:TennisPhysics.DEFAULT_OPPONENT,limited:{minHeight:0.5,maxHeight:2.6,rallyMaxSpeed:32,serveMaxSpeed:40,maxTopspin:1800,maxBackspin:1200,maxSidespin:1500}};
+var receiverPresets={base:TennisPhysics.DEFAULT_RECEIVER,
+  slower:{reaction:0.35,acceleration:2,maxSpeed:3.5,reach:0.6,minContactHeight:0.15,maxContactHeight:2},
+  faster:{reaction:0.2,acceleration:4,maxSpeed:6,reach:0.85,minContactHeight:0.15,maxContactHeight:2.8}};
+function profileInputs(fields,profile,isOpponent){
+  Object.keys(fields).forEach(function(k){document.getElementById(fields[k]).value=String(isOpponent&&k.indexOf('MaxSpeed')>=0?Number((profile[k]*3.6).toFixed(1)):profile[k]);});
+  document.getElementById('reactionValue').textContent=reaction.value;document.getElementById('speedValue').textContent=speed.value;
+}
+function readProfile(fields,isOpponent){var p={};Object.keys(fields).forEach(function(k){
+  var input=document.getElementById(fields[k]);if(typeof input.checkValidity==='function'&&!input.checkValidity())throw Error('Field outside limits');
+  var raw=input.value.trim(),v=raw===''?NaN:Number(raw);
+  p[k]=isOpponent&&k.indexOf('MaxSpeed')>=0?Math.round(v/3.6*1e9)/1e9:v;
+});return isOpponent?TennisPhysics.opponentProfile(p):TennisPhysics.receiverProfile(p);}
+profileInputs(opponentFields,opponentPresets.wide,true);profileInputs(receiverFields,receiverPresets.base,false);
+opponentPreset.value='wide';receiverPreset.value='base';
+var worker=null,workerURL=null,queued=null,inFlight=false,requestId=0,lastResult=null,fallbackCatalogues={};
+function physicalEnabled(){return physical.checked;}
+function legacyPrepare(){
+  requestId++;innerLeft.setAttribute('d','');innerRight.setAttribute('d','');dots.replaceChildren();
+  geometryPosition.style.display='none';document.getElementById('coreLegend').style.display='none';
+  document.getElementById('zoneLegend').lastChild.textContent='учебная зона';
+  status.textContent='Исходная схема: условные отступы от сетки, без расчёта полёта.';
+}
+function screenPoint(s){return [centerX+s[0]*15,netY+s[1]*15];}
+function trackPath(shot){
+  if(!shot)return '';
+  return shot.path.filter(function(n,i){return i%3===0||i===shot.path.length-1;}).map(function(n,i){
+    var p=screenPoint(n);return (i?'L':'M')+p[0].toFixed(2)+','+p[1].toFixed(2);
+  }).join(' ');
+}
+function shotBalls(shot,arr){
+  if(!shot){arr.forEach(function(b){b.style.display='none';});return;}
+  var nodes=shot.path,end=nodes.length-1;
+  arr.forEach(function(b,i){var n=nodes[Math.round((i+1)*end/(arr.length+1))];var p=screenPoint(n);
+    b.setAttribute('cx',p[0]);b.setAttribute('cy',p[1]);b.style.display='';});
+}
+function renderPhysical(data){
+  if(data.id!==requestId||!physical.checked)return;
+  if(data.error){status.textContent='Расчёт недоступен: '+data.error;return;}
+  var r=data.result,pos=data.position;lastResult=data;
+  zone.setAttribute('points','');geometryPosition.style.display='';document.getElementById('coreLegend').style.display='';
+  document.getElementById('zoneLegend').lastChild.textContent='найденные крайние';
+  opponent.setAttribute('transform','translate('+px+','+py+')');
+  lineBL.setAttribute('d',trackPath(r.outer&&r.outer.left));lineBR.setAttribute('d',trackPath(r.outer&&r.outer.right));
+  innerLeft.setAttribute('d',trackPath(r.inner&&r.inner.left));innerRight.setAttribute('d',trackPath(r.inner&&r.inner.right));
+  shotBalls(r.outer&&r.outer.left,ballsBL);shotBalls(r.outer&&r.outer.right,ballsBR);
+  dots.replaceChildren();var bucket=new Map();
+  r.shots.forEach(function(s){var key=Math.round(s.landing[0]*5)+','+Math.round(s.landing[1]*5);
+    if(!bucket.has(key)||s.core)bucket.set(key,s);});
+  var fragment=document.createDocumentFragment();bucket.forEach(function(s){var p=screenPoint(s.landing),d=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    d.setAttribute('cx',p[0]);d.setAttribute('cy',p[1]);d.setAttribute('r','1.1');d.setAttribute('fill',s.core?'#71c9f5':'#fac775');d.setAttribute('opacity','0.25');fragment.appendChild(d);});dots.appendChild(fragment);
+  if(!r.outer){player.style.display='none';bisector.style.display='none';geometryPosition.style.display='none';
+    status.textContent=r.launches===0?'В профиле соперника не осталось исследованных начальных условий для этого режима. Расширь диапазон или выбери другой профиль.':'Допустимые траектории не найдены в заданном наборе. Это не доказывает невозможность удара.';return;}
+  var a=r.outer.left.landing,b=r.outer.right.landing;
+  var u=norm(a[0]-r.origin.x,a[1]-r.origin.y),v=norm(b[0]-r.origin.x,b[1]-r.origin.y);
+  var by=u[1]+v[1],gx=by>1e-9?r.origin.x+(u[0]+v[0])*(TennisPhysics.C.halfLength-r.origin.y)/by:r.origin.x;
+  var geo=screenPoint([gx,TennisPhysics.C.halfLength]);
+  geometryPosition.setAttribute('cx',geo[0]);geometryPosition.setAttribute('cy',geo[1]);
+  bisector.style.display='';bisector.setAttribute('x1',px);bisector.setAttribute('y1',py);bisector.setAttribute('x2',geo[0]);bisector.setAttribute('y2',geo[1]);
+  player.style.display=pos&&pos.x!==null?'':'none';
+  if(pos&&pos.x!==null){var p=screenPoint([pos.x,pos.y]);player.setAttribute('transform','translate('+p[0]+','+p[1]+')');}
+  function distance(s){return s?'≈ '+s.landing[1].toFixed(1)+' м':'не найдено';}
+  status.textContent='Ближайшее найденное попадание на боковой от сетки: слева '+distance(r.sideLeft)+', справа '+distance(r.sideRight)+'. '+
+    (!pos||pos.x===null?'При этих параметрах принимающего для части ударов не найдено окно перехвата; позиция не определена.':(pos.outer<0?'С этой глубины все найденные удары перекрыть не удаётся.':'Все найденные удары имеют доступное окно перехвата в модели.'))+
+    (!r.coreCount?' Набор «с запасом» пуст.':'')+
+    (pos&&pos.x!==null&&pos.searchDepth?' Найденная глубина: '+pos.y.toFixed(1)+' м от сетки.':'');
+}
+function calculate(message,catalogues){
+  var bases=catalogues[message.mode]||(catalogues[message.mode]=TennisPhysics.catalogue(message.mode));
+  var key=JSON.stringify([message.mode,message.origin,message.opponent]);
+  var result=catalogues.last&&catalogues.last.key===key?catalogues.last.result:TennisPhysics.generate(message.origin,message.mode,bases,{opponent:message.opponent});
+  catalogues.last={key:key,result:result};
+  var position=TennisPhysics.recommend(result,message.options);
+  // Full flight catalogues stay in the worker. Transfer only what the SVG draws.
+  // Never modify the cached research result: receiver settings reuse that result.
+  function boundary(shot){return shot?{landing:shot.landing.slice(0,2),path:shot.base.points.slice(0,shot.base.first.index+1).map(function(n){
+    return TennisPhysics.rotate(n.s,shot.yaw,shot.origin).slice(0,2);
+  })}:null;}
+  function pair(p){return p?{left:boundary(p.left),right:boundary(p.right)}:null;}
+  function side(s){return s?{landing:s.landing.slice(0,2)}:null;}
+  var bucket=new Map();result.shots.forEach(function(s){var key=Math.round(s.landing[0]*5)+','+Math.round(s.landing[1]*5);
+    if(!bucket.has(key)||s.core)bucket.set(key,{landing:s.landing.slice(0,2),core:s.core});});
+  var view={origin:result.origin,launches:result.launches,outer:pair(result.outer),inner:pair(result.inner),
+    shots:Array.from(bucket.values()),coreCount:result.core.length,sideLeft:side(result.sideLeft),sideRight:side(result.sideRight)};
+  return {id:message.id,result:view,position:position};
+}
+function pump(){
+  if(inFlight||!queued)return;var message=queued;queued=null;inFlight=true;
+  if(worker){worker.postMessage(message);return;}
+  setTimeout(function(){try{renderPhysical(calculate(message,fallbackCatalogues));}catch(e){renderPhysical({id:message.id,error:e.message});}inFlight=false;pump();},0);
+}
+function physicalUpdate(){
+  requestId++;var id=requestId;
+  opponent.setAttribute('transform','translate('+px+','+py+')');
+  // Never leave old trajectories/position under a new opponent while a calculation is pending.
+  [lineBL,lineBR,innerLeft,innerRight].forEach(function(p){p.setAttribute('d','');});dots.replaceChildren();zone.setAttribute('points','');
+  ballsBL.concat(ballsBR).forEach(function(b){b.style.display='none';});player.style.display='none';bisector.style.display='none';geometryPosition.style.display='none';
+  status.textContent='Рассчитываю траектории…';
+  try{
+    var opponentProfile=readProfile(opponentFields,true),receiverProfile=readProfile(receiverFields,false);
+    queued={id:id,mode:mode,origin:{x:(px-centerX)/15,y:(py-netY)/15},opponent:opponentProfile,
+      options:Object.assign({extremeWeight:Number(risk.value)/100,searchDepth:document.getElementById('searchDepth').checked},receiverProfile)};
+  }catch(e){queued=null;status.textContent='Проверь профили: нужны числовые значения в указанных пределах, нижняя высота не должна превышать верхнюю.';return;}
+  pump();
+}
+try {
+  if(window.Worker){
+    var source=document.getElementById('physics-core').textContent+'\n'+calculate.toString()+
+      '\nconst catalogues={};self.onmessage=function(e){try{self.postMessage(calculate(e.data,catalogues));}catch(error){self.postMessage({id:e.data.id,error:error.message});}};';
+    workerURL=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worker=new Worker(workerURL);
+    worker.onmessage=function(e){inFlight=false;renderPhysical(e.data);pump();};
+    worker.onerror=function(){worker.terminate();worker=null;inFlight=false;status.textContent='Переключаю способ расчёта…';physicalUpdate();};
+  }
+}catch(e){worker=null;}
+physical.addEventListener('change',function(){player.style.display='';bisector.style.display='';update();});
+document.getElementById('searchDepth').addEventListener('change',function(){if(physicalEnabled())physicalUpdate();});
+[[risk,'riskValue','%'],[reaction,'reactionValue',''],[speed,'speedValue','']].forEach(function(p){p[0].addEventListener('input',function(){
+  document.getElementById(p[1]).textContent=p[0].value+p[2];if(p[0]!==risk)receiverPreset.value='custom';if(physicalEnabled())physicalUpdate();});});
+[[opponentPreset,opponentFields,opponentPresets,true],[receiverPreset,receiverFields,receiverPresets,false]].forEach(function(group){
+  group[0].addEventListener('change',function(){if(group[2][group[0].value])profileInputs(group[1],group[2][group[0].value],group[3]);if(physicalEnabled())physicalUpdate();});
+  Object.keys(group[1]).forEach(function(k){document.getElementById(group[1][k]).addEventListener('change',function(){group[0].value='custom';if(physicalEnabled())physicalUpdate();});});
+});
+window.addEventListener('pagehide',function(){if(workerURL)URL.revokeObjectURL(workerURL);});
+// Fit the unchanged-aspect-ratio court around the actual controls/status height.
+// Expanded explanations may scroll; the closed default view aims to fit the viewport.
+if(typeof ResizeObserver!=='undefined'&&typeof document.querySelector==='function'){
+  var wrapper=document.querySelector('.wrap');
+  function fitCourt(){
+    var style=getComputedStyle(wrapper),used=parseFloat(style.paddingTop)+parseFloat(style.paddingBottom)+8;
+    Array.prototype.forEach.call(wrapper.children,function(el){if(el!==svg){var c=getComputedStyle(el);used+=el.getBoundingClientRect().height+(parseFloat(c.marginTop)||0)+(parseFloat(c.marginBottom)||0);}});
+    var height=window.visualViewport?window.visualViewport.height:window.innerHeight;
+    var width=Math.max(100,Math.min(300,Math.floor((height-used)*VIEW_W/VIEW_H)));
+    if(svg.style.maxWidth!==width+'px')svg.style.maxWidth=width+'px';
+  }
+  new ResizeObserver(fitCourt).observe(wrapper);window.addEventListener('resize',fitCourt);
+  if(window.visualViewport)window.visualViewport.addEventListener('resize',fitCourt);fitCourt();
+}
+
+// END PHYSICS UI
+
 var dragging=false;
-svg.addEventListener('pointerdown',function(e){dragging=true;var p=svgPoint(e);setPos(p[0],p[1]);e.preventDefault();});
+svg.addEventListener('pointerdown',function(e){dragging=true;if(svg.setPointerCapture)svg.setPointerCapture(e.pointerId);var p=svgPoint(e);setPos(p[0],p[1]);e.preventDefault();});
 svg.addEventListener('pointermove',function(e){if(!dragging)return;var p=svgPoint(e);setPos(p[0],p[1]);e.preventDefault();});
 svg.addEventListener('pointerup',function(){dragging=false;});
-svg.addEventListener('pointerleave',function(){dragging=false;});
+svg.addEventListener('pointercancel',function(){dragging=false;});
 btnRally.addEventListener('click',function(){setMode('rally');});
 btnServe.addEventListener('click',function(){setMode('serve');});
 setMode('rally');
