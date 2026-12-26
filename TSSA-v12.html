@@ -1,0 +1,1232 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2031">
+<title>Теннисные углы · v12</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:#0b2031;color:#f4f8fc;font:16px/1.42 system-ui,sans-serif}
+main{max-width:948px;margin:auto;padding:18px 20px 36px}
+header,nav,.row,.modes{display:flex;align-items:center;gap:8px}
+header,.row{justify-content:space-between}
+h1{font-size:clamp(22px,4vw,31px);letter-spacing:-.045em;margin:0}
+small,summary{color:#b2cedf}header small{letter-spacing:.09em;font-weight:700;font-size:11px}
+button,input,select{font:inherit;color:inherit;accent-color:#ccf56b}
+button,select{background:#183850;border:1px solid #315067;border-radius:10px;padding:10px;cursor:pointer}
+button:focus-visible,select:focus-visible,svg:focus-visible{outline:3px solid #f6bf75}
+nav{margin:16px 0;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{font-weight:650}
+button[aria-pressed=true]{background:#ccf56b;border-color:#ccf56b;color:#102b30}
+.grid{display:grid;grid-template-columns:44% 1fr;gap:24px}
+section,aside,label{min-width:0}
+svg{background:#0b3d68;display:block;max-width:100%;width:min(100%,44svh);margin:auto;border-radius:18px;touch-action:none}
+#tactical{pointer-events:none}
+.legend,.caption{font-size:13px;color:#b2cedf;text-align:center;margin:9px auto}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 12px}
+.dot,.bar{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.bar{background:#fac775;height:4px}
+p{margin:6px 0 14px}
+h2{font-size:21px;line-height:1.15;margin:0 0 10px}
+.card,details{background:#112e43;padding:16px;border-radius:16px;margin:0 0 12px}
+.modes button,.row button{flex:1}
+.modes,.row{margin-bottom:10px}
+.model-status,#message,details,.note{font-size:14px;color:#c4dbe9}
+.model-status{margin-top:12px}
+summary{font-weight:650;cursor:pointer}
+fieldset{min-width:0;border:1px solid #426077;border-radius:10px;margin:10px 0;padding:8px}
+label{display:block;font-size:14px;margin:8px 0}
+select{width:100%;font-size:16px;padding:8px 5px;margin-top:3px}
+input[type=number]{background:#0b2031;border:1px solid #426077;width:80px;padding:5px;border-radius:6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+strong{color:#ccf56b}
+table{table-layout:fixed;width:100%;font-size:14px;margin:10px 0;border-spacing:4px;text-align:center;font-variant-numeric:tabular-nums}
+th{color:#bed6e5;font-weight:500}
+td{padding:6px 0}
+td button{width:100%;font-size:14px;padding:10px 1px}
+td button.ok{background:#225a50;color:#d4ffdd}
+td button.low{background:#533e40;color:#ffdcc1}
+td button[aria-pressed=true]{outline:2px solid white;outline-offset:1px}
+#choices button{font-size:14px;padding:9px 2px}
+#buttons{display:flex;gap:5px;flex-wrap:wrap}
+#buttons button{flex:1;font-size:14px;padding:10px 4px;min-width:0} #events button{padding:8px 2px;font-size:14px}button:disabled{opacity:.55;cursor:default}
+@media(max-width:690px){
+main{padding:12px 12px 28px}header small{font-size:10px}
+.grid{display:block}nav{grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+nav button{padding:8px;font-size:14px}svg{width:min(100%,25svh);min-width:155px}
+.card,details{padding:12px}.legend,.caption{font-size:12px}h2{font-size:18px}
+}
+</style></head>
+<body><main>
+<header><h1>Теннисные углы</h1><small>V12 · ТЕСТ</small></header>
+<nav aria-label="Режим">
+<button id="angles">Геометрия</button><button id="position">Позиция</button>
+<button id="shot">Мой удар</button><button id="recover">Возврат в позицию</button>
+</nav>
+<div class="grid"><section>
+<svg role="img" aria-label="Корт, траектории и позиция игрока" id="court" tabindex="0" viewBox="0 0 284.55 496.55">
+<text x="142.275" y="35" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1.5" fill="#ffffff" opacity="0.35" transform="rotate(180 142.275 35)">CITY TENNIS CENTRE</text>
+<text x="142.275" y="463" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1.5" fill="#ffffff" opacity="0.35">CITY TENNIS CENTRE</text>
+<rect x="60" y="70" width="164.55" height="356.55" fill="#1f75b3"/>
+<rect data-marking="doubles-left" x="60" y="70" width="0.75" height="356.55" fill="#fff"/>
+<rect data-marking="doubles-right" x="223.8" y="70" width="0.75" height="356.55" fill="#fff"/>
+<rect data-marking="baseline-top" x="60" y="70" width="164.55" height="1.5" fill="#fff"/>
+<rect data-marking="baseline-bottom" x="60" y="425.05" width="164.55" height="1.5" fill="#fff"/>
+<rect data-marking="singles-left" x="80.55" y="70" width="0.75" height="356.55" fill="#fff"/>
+<rect data-marking="singles-right" x="203.25" y="70" width="0.75" height="356.55" fill="#fff"/>
+<rect data-marking="service-top" x="80.55" y="152.275" width="123.45" height="0.75" fill="#fff"/>
+<rect data-marking="service-bottom" x="80.55" y="343.525" width="123.45" height="0.75" fill="#fff"/>
+<rect data-marking="centre-service" x="141.9" y="152.275" width="0.75" height="192" fill="#fff"/>
+<rect data-marking="centre-mark-top" x="141.9" y="71.5" width="0.75" height="1.5" fill="#fff"/>
+<rect data-marking="centre-mark-bottom" x="141.9" y="423.55" width="0.75" height="1.5" fill="#fff"/>
+<g id="net" transform="translate(142.275 0) scale(1.103275862 1) translate(-142 0)">
+<rect x="55" y="244.275" width="174" height="8" fill="#e9eef2" opacity="0.92"/>
+<line x1="55" y1="252.275" x2="229" y2="252.275" stroke="#04213a" stroke-width="1" opacity="0.45"/>
+<g stroke="#8b98a3" stroke-width="0.5" opacity="0.6">
+<path d="M63,244.275 L67,252.275"/><path d="M76,244.275 L80,252.275"/><path d="M89,244.275 L93,252.275"/><path d="M102,244.275 L106,252.275"/><path d="M115,244.275 L119,252.275"/><path d="M128,244.275 L132,252.275"/><path d="M141,244.275 L145,252.275"/><path d="M154,244.275 L158,252.275"/><path d="M167,244.275 L171,252.275"/><path d="M180,244.275 L184,252.275"/><path d="M193,244.275 L197,252.275"/><path d="M206,244.275 L210,252.275"/><path d="M219,244.275 L223,252.275"/>
+<line x1="55" y1="246.275" x2="229" y2="246.275"/><line x1="55" y1="248.275" x2="229" y2="248.275"/><line x1="55" y1="250.275" x2="229" y2="250.275"/>
+</g>
+<line x1="55" y1="244.275" x2="229" y2="244.275" stroke="#04213a" stroke-width="1.4"/>
+</g>
+<g id="singlesSticks" fill="#2c2c2a"><rect data-support-x="-6.399" x="45.165" y="246.775" width="2.25" height="3"/><rect data-support-x="6.399" x="237.135" y="246.775" width="2.25" height="3"/><rect data-support-x="-5.029" x="66.2775" y="246.775" width="1.125" height="3"/><rect data-support-x="5.029" x="217.1475" y="246.775" width="1.125" height="3"/></g>
+<g id="receivingLayer"><g id="landingDots" pointer-events="none"></g>
+<path id="innerLeft" fill="none" stroke="#71c9f5" stroke-width="1.5" stroke-dasharray="3 2"/>
+<path id="innerRight" fill="none" stroke="#71c9f5" stroke-width="1.5" stroke-dasharray="3 2"/>
+<circle id="geometryPosition" r="3" fill="none" stroke="white" opacity="0.65"/>
+<polygon id="zone" points="0,0 0,0 0,0 0,0 0,0" fill="#fac775" fill-opacity="0.2"/>
+<path id="lineBL" d="M0,0 L0,0" fill="none" stroke="#fac775" stroke-width="1.3"/>
+<path id="lineBR" d="M0,0 L0,0" fill="none" stroke="#fac775" stroke-width="1.3"/>
+<g id="ballsBL"><circle r="3" fill="#dcee34" stroke="#7a8f00" stroke-width="0.4"/><circle r="3" fill="#dcee34" stroke="#7a8f00" stroke-width="0.4"/><circle r="3" fill="#dcee34" stroke="#7a8f00" stroke-width="0.4"/><circle r="3" fill="#dcee34" stroke="#7a8f00" stroke-width="0.4"/><circle r="3" fill="#dcee34" stroke="#7a8f00" stroke-width="0.4"/><circle r="3" fill="#dcee34" stroke="#7a8f00" stroke-width="0.4"/><circle r="3" fill="#dcee34" stroke="#7a8f00" stroke-width="0.4"/></g>
+<g id="ballsBR"><circle r="3" fill="#dcee34" stroke="#7a8f00" stroke-width="0.4"/><circle r="3" fill="#dcee34" stroke="#7a8f00" stroke-width="0.4"/><circle r="3" fill="#dcee34" stroke="#7a8f00" stroke-width="0.4"/><circle r="3" fill="#dcee34" stroke="#7a8f00" stroke-width="0.4"/><circle r="3" fill="#dcee34" stroke="#7a8f00" stroke-width="0.4"/><circle r="3" fill="#dcee34" stroke="#7a8f00" stroke-width="0.4"/><circle r="3" fill="#dcee34" stroke="#7a8f00" stroke-width="0.4"/></g>
+<line id="bisector" x1="0" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="1.3" stroke-dasharray="5 4"/>
+<g id="player" transform="translate(0,0)">
+<g transform="rotate(12)">
+<ellipse cx="0" cy="0" rx="6" ry="9" fill="#3DBE5A" stroke="#ffffff" stroke-width="1.4"/>
+<g stroke="#effaf0" stroke-width="0.4" opacity="0.7">
+<line x1="-3" y1="-7" x2="-3" y2="7"/><line x1="0" y1="-8.5" x2="0" y2="8.5"/><line x1="3" y1="-7" x2="3" y2="7"/>
+<line x1="-4.5" y1="-4" x2="4.5" y2="-4"/><line x1="-5" y1="0" x2="5" y2="0"/><line x1="-4.5" y1="4" x2="4.5" y2="4"/>
+</g>
+<rect x="-1.3" y="9" width="2.6" height="15" rx="1.3" fill="#2b2f33" stroke="#ffffff" stroke-width="0.5"/>
+<line x1="-1.3" y1="13" x2="1.3" y2="13" stroke="#ffffff" stroke-width="0.4" opacity="0.6"/>
+<line x1="-1.3" y1="17" x2="1.3" y2="17" stroke="#ffffff" stroke-width="0.4" opacity="0.6"/>
+<line x1="-1.3" y1="21" x2="1.3" y2="21" stroke="#ffffff" stroke-width="0.4" opacity="0.6"/>
+</g>
+</g>
+<g id="opponent" transform="translate(130,150)" style="cursor:grab;">
+<g transform="rotate(12)">
+<ellipse cx="0" cy="0" rx="6" ry="9" fill="#E24B4A" stroke="#ffffff" stroke-width="1.4"/>
+<g stroke="#fdeceb" stroke-width="0.4" opacity="0.7">
+<line x1="-3" y1="-7" x2="-3" y2="7"/><line x1="0" y1="-8.5" x2="0" y2="8.5"/><line x1="3" y1="-7" x2="3" y2="7"/>
+<line x1="-4.5" y1="-4" x2="4.5" y2="-4"/><line x1="-5" y1="0" x2="5" y2="0"/><line x1="-4.5" y1="4" x2="4.5" y2="4"/>
+</g>
+<rect x="-1.3" y="9" width="2.6" height="15" rx="1.3" fill="#2b2f33" stroke="#ffffff" stroke-width="0.5"/>
+<line x1="-1.3" y1="13" x2="1.3" y2="13" stroke="#ffffff" stroke-width="0.4" opacity="0.6"/>
+<line x1="-1.3" y1="17" x2="1.3" y2="17" stroke="#ffffff" stroke-width="0.4" opacity="0.6"/>
+<line x1="-1.3" y1="21" x2="1.3" y2="21" stroke="#ffffff" stroke-width="0.4" opacity="0.6"/>
+</g>
+</g>
+</g><g id="tactical"></g></svg>
+<div id="oldKey"><div class="legend">
+<span><span class="dot" style="background:#E24B4A"></span>соперник</span>
+<span><span class="dot" style="background:#3DBE5A"></span>ваша позиция</span>
+<span id="zoneLegend"><span class="bar"></span>найденные крайние</span>
+<span id="coreLegend" style="color:#71c9f5">пунктир — с запасом</span>
+</div>
+</div>
+<div id="newKey" class="caption" hidden></div>
+</section><aside>
+<div id="receive">
+<div class="card">
+<h2 id="heading">Откуда бьёт соперник?</h2>
+<p class="note">Перетащи красную ракетку или нажми на корт. С клавиатуры используй стрелки.</p>
+<div class="modes"><button id="btnRally">Розыгрыш</button><button id="btnServe">Подача</button></div>
+<input id="physical" type="checkbox" hidden>
+<div id="coords"></div>
+<div class="model-status" id="modelStatus" role="status" aria-live="polite"></div>
+</div>
+<div id="profiles" hidden><details><summary>Модель и профили игроков</summary>
+<p>Оранжевые линии — самые крайние из найденных траекторий. Голубые — крайние при более узких параметрах удара и запасе 20 см над сеткой и 30 см до линий. Это сценарии, а не статистическая вероятность. Точки — найденные места первого отскока.</p>
+<p>Белый пунктир и кружок — геометрическая биссектриса по направлениям на крайние попадания, с ориентиром на заднюю линию. Зелёная ракетка — расчётная позиция по времени перехвата: на задней линии или в области поиска по глубине. Удары заранее не выбираются.</p>
+<label>Учёт крайних ударов <input id="riskWeight" type="range" min="0" max="100" value="25"> <output id="riskValue">25%</output></label>
+<fieldset><legend>Возможности соперника</legend>
+<label>Набор параметров <select id="opponentPreset"><option value="wide">Широкий диапазон · условный</option><option value="limited">Умеренные пределы · условные</option><option value="custom">Свои ограничения</option></select></label>
+<label>Контакт не ниже, м <input id="opponentMinHeight" type="number" min="0.5" max="3" step="0.1" value="0.5" inputmode="decimal"></label>
+<label>Контакт не выше, м <input id="opponentMaxHeight" type="number" min="0.5" max="3" step="0.1" value="3" inputmode="decimal"></label>
+<label>Удар в розыгрыше до, км/ч <input id="opponentRallySpeed" type="number" min="28.8" max="158.4" step="0.1" value="158.4" inputmode="decimal"></label>
+<label>Подача до, км/ч <input id="opponentServeSpeed" type="number" min="28.8" max="216" step="0.1" value="216" inputmode="decimal"></label>
+<label>Верхнее вращение до, об/мин <input id="opponentTopspin" type="number" min="0" max="3000" step="100" value="3000" inputmode="numeric"></label>
+<label>Обратное вращение до, об/мин <input id="opponentBackspin" type="number" min="0" max="1200" step="100" value="1200" inputmode="numeric"></label>
+<label>Боковое вращение до, об/мин <input id="opponentSidespin" type="number" min="0" max="2000" step="100" value="2000" inputmode="numeric"></label>
+<p>Эти ограничения сужают исследуемый набор, не задают тип следующего удара. Проверяются дискретные значения: промежуточные удары могут быть пропущены. Для подачи исследованы высоты 0,5; 1,2; 1,8; 2,2; 2,6; 3 м, включая низкий контакт. Это отдельные отсчёты, не полный диапазон всех возможных ударов.</p>
+</fieldset>
+<fieldset><legend>Возможности принимающего</legend>
+<label><input id="searchDepth" type="checkbox"> Искать позицию также по глубине корта</label>
+<p>По умолчанию поиск идёт на задней линии. При включении проверяется область от 2 до 16 м от сетки; результат — лучший найденный в этой области, не доказанный глобальный оптимум.</p>
+<label>Набор параметров <select id="receiverPreset"><option value="base">Исходные · условные</option><option value="slower">Меньшая подвижность · условная</option><option value="faster">Большая подвижность · условная</option><option value="custom">Свои параметры</option></select></label>
+<label>Реакция, с <input id="reactionTime" type="range" min="0.1" max="0.6" step="0.05" value="0.25"> <output id="reactionValue">0.25</output></label>
+<label>Скорость игрока, м/с <input id="playerSpeed" type="range" min="2" max="7" step="0.5" value="4.5"> <output id="speedValue">4.5</output></label>
+<label>Ускорение, м/с² <input id="playerAcceleration" type="number" min="0.5" max="8" step="0.1" value="3" inputmode="decimal"></label>
+<label>Досягаемость ракеткой, м <input id="playerReach" type="number" min="0" max="1.5" step="0.05" value="0.75" inputmode="decimal"></label>
+<label>Высота перехвата от, м <input id="contactMinHeight" type="number" min="0.05" max="4" step="0.05" value="0.15" inputmode="decimal"></label>
+<label>Высота перехвата до, м <input id="contactMaxHeight" type="number" min="0.05" max="4" step="0.05" value="2.5" inputmode="decimal"></label>
+</fieldset>
+<p>Параметры игроков и покрытия условные. Исходная сетка высот: розыгрыш и подача 0,5–3 м. Профиль соперника может её сузить. Пределы не доказаны для всех возможных ударов. В розыгрыше учтён обход стоек. Касания сетки и ветер пока исключены. Проверки на реальных ударах ещё не было.</p>
+</details></div>
+</div>
+<div id="attack" hidden>
+<div class="card">
+<h2 id="attackTitle">Куда направить мяч?</h2>
+<p class="note">Ты внизу. Бьёшь с задней линии в 4 м правее центра. Цели на глубине 9,5 м.</p>
+<div class="row" id="choices"><button id="cross">Кросс</button><button id="middle">Центр</button><button id="line">По линии</button></div>
+<div class="pair">
+<label>Мяч, км/ч<select id="pace"><option value="20">72</option><option value="18">64,8</option><option value="22">79,2</option></select></label>
+<label>Соперник<select id="start"><option value="0">Центр</option><option value="-2">2 м влево</option><option value="2">2 м вправо</option></select></label>
+</div>
+<div id="message" role="status"></div>
+<div id="comparison"><div id="targets"></div><button id="next">Проверить возврат в позицию</button></div>
+<div id="plans" hidden>
+<label>Моё движение при ударе<select id="initial"><option value="0">Стою</option><option value="1.5">Вправо 1,5 м/с</option><option value="3">Вправо 3 м/с</option><option value="-1.5">Влево 1,5 м/с</option></select></label>
+<div class="row"><button id="exampleRun">Пример · бег за боковую</button><button id="resetRun">Сбросить</button></div>
+<div id="summary"></div>
+<div class="row" id="buttons"><button id="free">Свободно</button><button id="early">Ранний</button><button id="stop">Остановка</button></div>
+<div id="report"></div>
+</div></div>
+<details><summary>Параметры движения</summary>
+<label>Предел скорости соперника при ударе<select id="cap"><option value="4.5">4,5 м/с</option><option value="1.5">1,5 м/с</option><option value="0">Полная остановка</option></select></label>
+<div id="movement">
+<div class="pair">
+<label>Реакция<select id="reaction"><option value=".25">250 мс</option><option value=".177">177 мс</option><option value=".32">320 мс</option></select></label>
+<label>Приземление<select id="landing"><option value=".133">133 мс</option><option value=".25">250 мс</option><option value=".32">320 мс</option></select></label>
+</div>
+<label>Запас по позиции<select id="tolerance"><option value=".05">5 см</option><option value="0">0 см</option><option value=".15">15 см</option></select></label>
+<label>Момент удара соперника<select id="timing"><option value="all">До трёх моментов</option><option value="first">Только ранний</option><option value="last">Только поздний</option></select></label>
+</div>
+</details>
+<details><summary>Что учитывает расчёт</summary>
+<p>В этих двух режимах оба движутся вдоль задних линий. Корпус в начале на 3,4 м правее центра, контакт на высоте 1,27 м. Верхнее вращение 1600 об/мин. Перехват после отскока на высоте 0,15-2,5 м в радиусе 75 см. Максимум бега 4,5 м/с, ускорение и торможение 3 м/с².</p>
+<p>Соперник стартует из покоя с задержкой 250 мс. Для тебя после его удара отсчёт реакции и приземления начинается одновременно. До более позднего события сохраняешь скорость, к следующему контакту снижаешь её до 1,5 м/с или меньше.</p>
+<p>До первого возможного ответа выбираем одну позицию и скорость. Если соперник медлит, сохраняем скорость. Каждый вариант учитываем один раз, только если успеваешь при каждом проверенном моменте, когда такой ответ найден. «Свободно» допускает любую достижимую скорость. «На ранний» выбирает план только для раннего контакта, затем проверяет его на всех выбранных моментах. «Стоп» требует остановки к первому из них. В примере «Бег за боковую» попробуй кросс, затем сравни результат при раннем и позднем ответе. При равном счёте предпочитаем больший худший запас. Это условная оценка для выбранных целей. Она не показывает вероятность выигрыша.</p>
+<p>Параметры раздела «Позиция» здесь не применяются. Сила ответа не зависит от баланса, движение вперёд и удары с лёта исключены.</p>
+</details>
+</div>
+</aside></div></main>
+<script id="physics-core">/* Source for the inline kernel in index.html. No runtime dependency/build required.
+   SI units. x across court, y toward receiver, net y=0, z upwards.
+   Finite sampled scenarios: NOT certified global extrema or probabilities. */
+const TennisPhysics = (() => {
+  'use strict';
+  const C = Object.freeze({g:9.81, mass:0.057, radius:0.0335, rho:1.21,
+    cd:0.51, liftSlope:0.6, liftCap:0.35, halfWidth:4.115, halfLength:11.885,
+    service:6.4, doublesWidth:10.97, supportOffset:0.914, support:5.029, netPost:6.399,
+    netCentre:0.914, netSupport:1.07, postRadius:0.075, stickRadius:0.0375, postProtrusion:0.025,
+    lineWidth:0.05, baselineWidth:0.1, centreMarkLength:0.1});
+  function courtMarkings(){
+    const w=C.lineWidth,b=C.baselineWidth,d=C.doublesWidth/2,l=C.halfLength,s=C.halfWidth;
+    return [
+      {id:'doubles-left',x:-d,y:-l,width:w,height:2*l},
+      {id:'doubles-right',x:d-w,y:-l,width:w,height:2*l},
+      {id:'baseline-top',x:-d,y:-l,width:2*d,height:b},
+      {id:'baseline-bottom',x:-d,y:l-b,width:2*d,height:b},
+      {id:'singles-left',x:-s,y:-l,width:w,height:2*l},
+      {id:'singles-right',x:s-w,y:-l,width:w,height:2*l},
+      {id:'service-top',x:-s,y:-C.service,width:2*s,height:w},
+      {id:'service-bottom',x:-s,y:C.service-w,width:2*s,height:w},
+      {id:'centre-service',x:-w/2,y:-C.service,width:w,height:2*C.service},
+      {id:'centre-mark-top',x:-w/2,y:-l+b,width:w,height:C.centreMarkLength},
+      {id:'centre-mark-bottom',x:-w/2,y:l-b-C.centreMarkLength,width:w,height:C.centreMarkLength}
+    ];
+  }
+  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const sub=(a,b)=>a.map((x,i)=>x-b[i]);
+  const norm=a=>Math.hypot(...a);
+  const lerp=(a,b,f)=>a.map((x,i)=>x+(b[i]-x)*f);
+  function derivative(s,w,opt={}) {
+    const v=s.slice(3), speed=norm(v);
+    const k=(opt.rho??C.rho)*Math.PI*C.radius*C.radius/(2*C.mass);
+    const d=-k*(opt.cd??C.cd)*speed;
+    const wxv=cross(w,v), wn=norm(wxv);
+    // Only spin transverse to the airflow produces Magnus force. This avoids a
+    // finite-force discontinuity as the spin axis approaches the velocity axis.
+    const cl=Math.min(opt.liftCap??C.liftCap,(opt.liftSlope??C.liftSlope)*C.radius*wn/Math.max(speed*speed,1e-18));
+    const l=wn>1e-12?k*cl*speed*speed/wn:0;
+    return [...v,d*v[0]+l*wxv[0],d*v[1]+l*wxv[1],d*v[2]+l*wxv[2]-(opt.g??C.g)];
+  }
+  function step(s,w,dt,opt={}) {
+    const k1=derivative(s,w,opt),k2=derivative(s.map((x,i)=>x+dt*k1[i]/2),w,opt);
+    const k3=derivative(s.map((x,i)=>x+dt*k2[i]/2),w,opt),k4=derivative(s.map((x,i)=>x+dt*k3[i]),w,opt);
+    return s.map((x,i)=>x+dt*(k1[i]+2*k2[i]+2*k3[i]+k4[i])/6);
+  }
+  function rebound(s,w,{restitution=0.72,friction=0.55}={}) {
+    if(!(restitution>=0&&restitution<=1&&friction>=0))throw Error('Invalid surface');
+    const r=C.radius,kappa=2/3; // hollow rigid sphere approximation, not calibrated court
+    const slip=[s[3]-r*w[1],s[4]+r*w[0]],u=norm(slip);
+    const j=Math.min(u/(1+1/kappa),friction*(1+restitution)*Math.max(0,-s[5]));
+    const impulse=slip.map(x=>u>1e-12?-j*x/u:0);
+    return {state:[s[0],s[1],r,s[3]+impulse[0],s[4]+impulse[1],-restitution*s[5]],
+      spin:[w[0]+impulse[1]/(kappa*r),w[1]-impulse[0]/(kappa*r),w[2]]};
+  }
+  function integrate(spec,opt={}) {
+    const dt=opt.dt??1/180;
+    if(!(dt>0&&dt<=0.05)||!Number.isFinite(dt))throw Error('Invalid time step');
+    if(![spec.height,spec.speed,spec.elevation,spec.topspin??0,spec.sidespin??0].every(Number.isFinite)
+      ||spec.height<=C.radius||spec.speed<=0)throw Error('Invalid launch');
+    const a=spec.elevation*Math.PI/180;
+    let s=[0,0,spec.height,0,spec.speed*Math.cos(a),spec.speed*Math.sin(a)];
+    let w=[-(spec.topspin??0)*Math.PI/30,0,(spec.sidespin??0)*Math.PI/30],t=0,first=null;
+    const points=[{t,s:s.slice(),after:false}];
+    let bounced=false;
+    while(t<6) {
+      let next=step(s,w,dt,opt),h=dt;
+      if(next[2]<=C.radius) {
+        let lo=0,hi=dt;
+        for(let i=0;i<24;i++){const m=(lo+hi)/2;if(step(s,w,m,opt)[2]>C.radius)lo=m;else hi=m;}
+        h=(lo+hi)/2;next=step(s,w,h,opt);next[2]=C.radius;
+        t+=h;points.push({t,s:next.slice(),after:bounced});
+        if(bounced)break;
+        first={t,s:next.slice(),index:points.length-1};
+        const b=rebound(next,w,opt);s=b.state;w=b.spin;bounced=true;
+        // Preserve the discontinuity: no interpolation of velocities across impact.
+        points.push({t,s:s.slice(),after:true});continue;
+      }
+      s=next;t+=h;points.push({t,s:s.slice(),after:bounced});
+      if(!s.every(Number.isFinite))throw Error('Nonfinite trajectory');
+    }
+    return {spec,points,first,dt};
+  }
+  function netHeight(x) {return C.netCentre+(C.netSupport-C.netCentre)*Math.min(1,Math.abs(x)/C.support);}
+  // Closest distance between two 3D segments; Ericson's clamped segment solution.
+  function segmentDistance(p1,q1,p2,q2) {
+    const d1=sub(q1,p1),d2=sub(q2,p2),r=sub(p1,p2),a=dot(d1,d1),e=dot(d2,d2),f=dot(d2,r);
+    let s=0,t=0;
+    if(a<=1e-18&&e<=1e-18)return norm(r);
+    if(a<=1e-18)t=clamp(f/e,0,1);
+    else {const c=dot(d1,r);if(e<=1e-18)s=clamp(-c/a,0,1);
+      else {const b=dot(d1,d2),den=a*e-b*b;s=den>1e-18?clamp((b*f-c*e)/den,0,1):0;
+        t=(b*s+f)/e;if(t<0){t=0;s=clamp(-c/a,0,1);}else if(t>1){t=1;s=clamp((b-c)/a,0,1);}}}
+    return norm(sub(p1.map((x,i)=>x+s*d1[i]),p2.map((x,i)=>x+t*d2[i])));
+  }
+  function rotate(s,yaw,origin) {
+    const c=Math.cos(yaw),d=Math.sin(yaw);
+    return [origin.x+s[0]*c+s[1]*d,origin.y-s[0]*d+s[1]*c,s[2],s[3]*c+s[4]*d,-s[3]*d+s[4]*c,s[5]];
+  }
+  function assess(base,yaw,origin,mode,netMargin=0,lineMargin=0) {
+    if(!base.first)return null;
+    const landing=rotate(base.first.s,yaw,origin);
+    let left=-C.halfWidth,right=C.halfWidth,far=C.halfLength;
+    if(mode==='serve'){far=C.service;if(origin.x<0)left=0;else right=0;}
+    const eps=1e-8;
+    if(landing[0]<left+lineMargin-eps||landing[0]>right-lineMargin+eps
+      ||landing[1]<lineMargin-eps||landing[1]>far-lineMargin+eps)return null;
+    // Doubles net with singles sticks. All contacts are excluded (including legal net cords).
+    const top=[[-C.netPost,0,C.netSupport],[-C.support,0,C.netSupport],[0,0,C.netCentre],
+      [C.support,0,C.netSupport],[C.netPost,0,C.netSupport]];
+    const poles=[[-C.netPost,C.postRadius],[C.netPost,C.postRadius],[-C.support,C.stickRadius],[C.support,C.stickRadius]];
+    const radius=C.radius+netMargin;
+    let previous=rotate(base.points[0].s,yaw,origin),crossing=null,clearance=Infinity;
+    for(let i=1;i<=base.first.index;i++) {
+      const node=base.points[i],p=rotate(node.s,yaw,origin);
+      if(previous[1]<=0&&p[1]>0) {
+        if(crossing)return null; // recrossing not included in this prototype
+        const f=-previous[1]/(p[1]-previous[1]),s=lerp(previous,p,f);
+        if(mode==='serve'&&Math.abs(s[0])>C.support-C.radius)return null;
+        if(Math.abs(s[0])<=C.netPost&&s[2]<=netHeight(s[0]))return null;
+        crossing={s,t:base.points[i-1].t+(node.t-base.points[i-1].t)*f,aroundPost:Math.abs(s[0])>C.netPost};
+      }
+      if(previous[1]>0&&p[1]<=0)return null;
+      if(Math.min(previous[1],p[1])<=radius+0.075&&Math.max(previous[1],p[1])>=-radius-0.075){
+        for(let j=1;j<top.length;j++)clearance=Math.min(clearance,
+          segmentDistance(previous.slice(0,3),p.slice(0,3),top[j-1],top[j])-C.radius);
+        for(const [x,r] of poles)clearance=Math.min(clearance,
+          segmentDistance(previous.slice(0,3),p.slice(0,3),[x,0,0],[x,0,C.netSupport+C.postProtrusion])-r-C.radius);
+        if(clearance<netMargin-1e-8)return null;
+      }
+      previous=p;
+    }
+    if(!crossing)return null;
+    return {base,yaw,origin,landing,time:base.first.t,crossing,netClearance:clearance,
+      bearing:Math.atan2(landing[0]-origin.x,landing[1]-origin.y),core:false};
+  }
+  const PROFILES = Object.freeze({
+    rally:{heights:[0.5,1.2,2.2,3],speeds:[8,14,22,32,44],elevations:[-25,-10,0,12,25,45,65]},
+    serve:{heights:[2.2,2.6,3],speeds:[20,30,40,50,60],elevations:[-18,-10,-4,2,10]}
+  });
+  const SPINS=[[0,0],[3000,0],[-1200,0],[1800,-1500],[1800,1500],[0,-2000],[0,2000]];
+  // Additive low-contact search, retaining every original overarm scenario.
+  const LOW_SERVE=Object.freeze({heights:[0.5,1.2,1.8],speeds:[8,14,20,30],elevations:[12,25,40,55]});
+  // Numerical scenario bounds, not age/skill classifications or empirical percentiles.
+  const DEFAULT_OPPONENT=Object.freeze({minHeight:0.5,maxHeight:3,rallyMaxSpeed:44,serveMaxSpeed:60,
+    maxTopspin:3000,maxBackspin:1200,maxSidespin:2000});
+  const DEFAULT_RECEIVER=Object.freeze({reaction:0.25,acceleration:3,maxSpeed:4.5,reach:0.75,
+    minContactHeight:0.15,maxContactHeight:2.5});
+  function opponentProfile(input={}) {
+    const p={...DEFAULT_OPPONENT,...input};
+    if(!Object.keys(DEFAULT_OPPONENT).every(k=>Number.isFinite(p[k]))||p.minHeight<0.5||p.maxHeight>3||p.minHeight>p.maxHeight
+      ||p.rallyMaxSpeed<8||p.rallyMaxSpeed>44||p.serveMaxSpeed<8||p.serveMaxSpeed>60
+      ||p.maxTopspin<0||p.maxTopspin>3000||p.maxBackspin<0||p.maxBackspin>1200||p.maxSidespin<0||p.maxSidespin>2000)
+      throw Error('Invalid opponent profile');
+    return p;
+  }
+  function receiverProfile(input={}) {
+    const p={...DEFAULT_RECEIVER,...input};
+    if(!Object.keys(DEFAULT_RECEIVER).every(k=>Number.isFinite(p[k]))||p.reaction<0||p.acceleration<=0||p.maxSpeed<=0||p.reach<0
+      ||p.minContactHeight<C.radius||p.maxContactHeight>4||p.minContactHeight>p.maxContactHeight)
+      throw Error('Invalid receiver profile');
+    return p;
+  }
+  function availableLaunch(spec,mode,profile) {
+    const top=spec.topspin??0,side=spec.sidespin??0;
+    return spec.height>=profile.minHeight&&spec.height<=profile.maxHeight
+      &&spec.speed<=profile[mode==='serve'?'serveMaxSpeed':'rallyMaxSpeed']
+      &&top<=profile.maxTopspin&&-top<=profile.maxBackspin&&Math.abs(side)<=profile.maxSidespin;
+  }
+  function catalogue(mode,opt={}) {
+    const p=PROFILES[mode];if(!p)throw Error('Unknown mode');const out=[];
+    for(const grid of mode==='serve'?[p,LOW_SERVE]:[p])
+    for(const height of grid.heights)for(const speed of grid.speeds)for(const elevation of grid.elevations)
+      for(const [topspin,sidespin] of SPINS){
+        const b=integrate({height,speed,elevation,topspin,sidespin},opt);if(b.first)out.push(b);
+      }
+    return out;
+  }
+  function boundaryYaws(base,origin,mode,lineMargin=0) {
+    const [lx,ly]=base.first.s,R=Math.hypot(lx,ly),phi=Math.atan2(lx,ly),out=[];
+    if(R<1e-9)return out;
+    let xs=[-C.halfWidth+lineMargin,C.halfWidth-lineMargin],far=C.halfLength;
+    if(mode==='serve'){far=C.service;xs=origin.x<0?[lineMargin,C.halfWidth-lineMargin]:[-C.halfWidth+lineMargin,-lineMargin];}
+    for(const x of xs){const v=(x-origin.x)/R;if(Math.abs(v)<=1){const a=Math.asin(v);out.push(a-phi,Math.PI-a-phi,-Math.PI-a-phi);}}
+    for(const y of [lineMargin,far-lineMargin]){const v=(y-origin.y)/R;if(Math.abs(v)<=1){const a=Math.acos(v);out.push(a-phi,-a-phi);}}
+    return out.filter(a=>Math.abs(a)<Math.PI/2);
+  }
+  function coreLaunch(spec,mode) {
+    // Scenario assumption only: narrower launch bounds + larger safety margins, NOT probability.
+    return mode==='serve'?((spec.height>=2.2&&spec.speed>=30&&spec.speed<=50)||(spec.height<=1.8&&spec.speed>=14&&spec.speed<=30))&&Math.abs(spec.sidespin)<=1500
+      :spec.height<=2.2&&spec.speed>=14&&spec.speed<=32&&Math.abs(spec.sidespin)<=1500;
+  }
+  function generate(origin,mode,bases,opt={}) {
+    if(![origin.x,origin.y].every(Number.isFinite)||origin.y>=-C.radius)throw Error('Contact must precede net');
+    if(!['rally','serve'].includes(mode))throw Error('Unknown mode');
+    const angleStep=opt.angleStep??4,netMargin=opt.netMargin??0.2,lineMargin=opt.lineMargin??0.3;
+    if(!(angleStep>=0.25&&angleStep<=15&&netMargin>=0&&lineMargin>=0&&lineMargin<1))throw Error('Invalid grid/margins');
+    const opponent=opponentProfile(opt.opponent),shots=[],seen=new Set();let attempts=0,launches=0;
+    for(let k=0;k<bases.length;k++){
+      const base=bases[k];
+      if(!availableLaunch(base.spec,mode,opponent))continue;
+      launches++;
+      const yaws=[];for(let a=-88;a<=88+1e-8;a+=angleStep)yaws.push(a*Math.PI/180);
+      yaws.push(0,...boundaryYaws(base,origin,mode),...boundaryYaws(base,origin,mode,lineMargin));
+      yaws.sort((a,b)=>a-b);
+      let lastYaw=null,lastShot=null;
+      const consider=(yaw)=>{
+        attempts++;const shot=assess(base,yaw,origin,mode);
+        if(shot){const key=k+':'+yaw.toFixed(9);if(!seen.has(key)){
+          seen.add(key);shot.core=coreLaunch(base.spec,mode)&&!!assess(base,yaw,origin,mode,netMargin,lineMargin);shots.push(shot);}}
+        return shot;
+      };
+      for(const yaw of yaws){const shot=consider(yaw);
+        // Refine valid/invalid transitions. Interior disconnected pockets can still be missed.
+        if(lastYaw!==null&&!!shot!==!!lastShot){let a=lastYaw,b=yaw,validA=!!lastShot;
+          for(let j=0;j<7;j++){const m=(a+b)/2,mid=consider(m);if(!!mid===validA)a=m;else b=m;}}
+        lastYaw=yaw;lastShot=shot;
+      }
+    }
+    const core=shots.filter(s=>s.core);
+    function extreme(set){if(!set.length)return null;return {left:set.reduce((a,b)=>a.bearing<b.bearing?a:b),right:set.reduce((a,b)=>a.bearing>b.bearing?a:b)};}
+    function sideMinimum(side){const target=side*C.halfWidth,at=shots.filter(s=>Math.abs(s.landing[0]-target)<1e-6);
+      return at.length?at.reduce((a,b)=>a.landing[1]<b.landing[1]?a:b):null;}
+    return {shots,core,outer:extreme(shots),inner:extreme(core),sideLeft:sideMinimum(-1),sideRight:sideMinimum(1),
+      attempts,launches,opponent,certified:false,mode,origin,netMargin,lineMargin,angleStep};
+  }
+  function movementTime(distance,{acceleration=3,maxSpeed=4.5,reach=0.75,reaction=0.25}={}) {
+    if(!(acceleration>0&&maxSpeed>0&&reach>=0&&reaction>=0)||![distance,acceleration,maxSpeed,reach,reaction].every(Number.isFinite))throw Error('Invalid movement');
+    const d=Math.max(0,distance-reach),dRamp=maxSpeed*maxSpeed/(2*acceleration);
+    return reaction+(d<=dRamp?Math.sqrt(2*d/acceleration):maxSpeed/acceleration+(d-dRamp)/maxSpeed);
+  }
+  function opportunities(shot,mode,stride=0.08,profile={}) {
+    const receiver=receiverProfile(profile);
+    if(!Number.isFinite(stride)||stride<=0)throw Error('Invalid contact sampling');
+    const out=[];let last=-Infinity;
+    for(const n of shot.base.points){
+      if(n.t-last<stride||mode==='serve'&&!n.after)continue;
+      // Fixed time sampling independent of receiver height: restricting a profile
+      // must not introduce previously unsampled contact times and improve coverage.
+      last=n.t;
+      const s=rotate(n.s,shot.yaw,shot.origin);
+      if(s[1]>=0.3&&s[2]>=receiver.minContactHeight&&s[2]<=receiver.maxContactHeight)out.push([s[0],s[1],n.t]);
+    }
+    return out;
+  }
+  function recommend(result,opt={}) {
+    const receiver=receiverProfile(opt);
+    const weight=opt.extremeWeight??0.25,y=opt.depth??C.halfLength;
+    if(!(weight>=0&&weight<=1&&y>=0.5&&y<=20))throw Error('Invalid positioning');
+    const searchDepth=opt.searchDepth??false;
+    if(typeof searchDepth!=='boolean'||searchDepth&&(y<2||y>16))throw Error('Invalid depth search');
+    if(!result.shots.length)return null;
+    const threats=result.shots.map(s=>({points:opportunities(s,result.mode,opt.stride??0.08,receiver),core:s.core}));
+    // An empty admissible contact window is an unreturnable sampled shot, not silently dropped.
+    if(threats.some(s=>!s.points.length))return {status:'unresolved',reason:'no-contact-window',x:null,y,receiver};
+    const hasCore=threats.some(s=>s.core);
+    function score(x,depth){let outer=Infinity,inner=Infinity;
+      for(const shot of threats){let best=-Infinity;
+        for(const p of shot.points)best=Math.max(best,p[2]-movementTime(Math.hypot(x-p[0],depth-p[1]),receiver));
+        outer=Math.min(outer,best);if(shot.core)inner=Math.min(inner,best);
+      }
+      return {x,y:depth,outer,inner:hasCore?inner:null,value:hasCore?(1-weight)*inner+weight*outer:outer};
+    }
+    let best=null;
+    function add(x,depth=y){const s=score(x,depth);if(!best||s.value>best.value+1e-9||Math.abs(s.value-best.value)<1e-9&&
+      (Math.abs(depth-y)<Math.abs(best.y-y)-1e-9||Math.abs(depth-best.y)<1e-9&&Math.abs(x)<Math.abs(best.x)))best=s;}
+    for(let x=-9;x<=9.001;x+=0.5)add(x);
+    const centre=best.x;for(let x=Math.max(-9,centre-0.5);x<=Math.min(9,centre+0.5)+1e-8;x+=0.05)add(x);
+    const fixedDepth={...best};
+    if(searchDepth){
+      // Retain the complete fixed-depth result as a witness: extension cannot worsen its score.
+      for(let depth=2;depth<=16;depth+=2)for(let x=-9;x<=9.001;x+=0.5)add(x,depth);
+      const anchor={...best};
+      for(let depth=Math.max(2,anchor.y-1);depth<=Math.min(16,anchor.y+1)+1e-8;depth+=.25)
+        for(let x=Math.max(-9,anchor.x-.5);x<=Math.min(9,anchor.x+.5)+1e-8;x+=.1)add(x,depth);
+    }
+    return {...best,status:'conditional',hasCore,extremeWeight:weight,threats:threats.length,receiver,
+      searchDepth,fixedDepth,searchRegion:searchDepth?{minX:-9,maxX:9,minY:2,maxY:16}:null,certified:false};
+  }
+  return {C,courtMarkings,PROFILES,LOW_SERVE,SPINS,DEFAULT_OPPONENT,DEFAULT_RECEIVER,opponentProfile,receiverProfile,availableLaunch,
+    derivative,step,rebound,integrate,netHeight,segmentDistance,rotate,
+    assess,catalogue,boundaryYaws,generate,movementTime,opportunities,recommend};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=TennisPhysics;
+</script>
+<script id="tactics-core">// Lateral control on a fixed depth line, in SI units.
+const Motion = (() => {
+  const defaults = {a:3, limit:4.5, reach:.75, reaction:.25, landing:.133, cap:1.5};
+
+  // Integral of min(v+a*s, limit, end+a*(t-s)), 0 <= s <= t.
+  // The upper bound is itself feasible. Reflection gives the lower bound.
+  function upper(v,t,end,a,limit) {
+    const peak = Math.min(limit,v+a*t,(v+end+a*t)/2);
+    return peak*t - ((peak-v)**2 + Math.max(0,peak-end)**2)/(2*a);
+  }
+
+  function range(x,v,t,lo,hi,a=3,limit=4.5) {
+    if (![x,v,t,lo,hi,a,limit].every(Number.isFinite) || a<=0 || limit<=0 ||
+        Math.abs(v)>limit || t<0 || lo>hi || lo < -limit || hi>limit)
+      throw RangeError('Invalid movement state');
+    if (v-a*t>hi+1e-12 || v+a*t<lo-1e-12) return null;
+    return [x-upper(-v,t,-lo,a,limit), x+upper(v,t,hi,a,limit)];
+  }
+
+  // Each sample [time, ball x, longitudinal offset] gives an interval of
+  // initial positions that can intercept it. Delay is counted once.
+  function windows(points,v,options={}) {
+    const {a,limit,reach,reaction,landing,cap} = {...defaults,...options};
+    if (![reach,reaction,landing,cap].every(n=>Number.isFinite(n)&&n>=0))
+      throw RangeError('Invalid contact constraints');
+    range(0,v,0,-cap,cap,a,limit);
+    const delay = Math.max(reaction,landing);
+    const intervals = [];
+    for (const [t,x,dy] of points) {
+      if (![t,x,dy].every(Number.isFinite) || t<0) throw RangeError('Invalid sample');
+      if (t<delay || Math.abs(dy)>reach) continue;
+      const span = range(v*delay,v,t-delay,-cap,cap,a,limit);
+      if (!span) continue;
+      const r = Math.sqrt(Math.max(0,reach**2-dy**2));
+      intervals.push([x-span[1]-r,x-span[0]+r,t]);
+    }
+    return intervals;
+  }
+
+  // A contained interval cannot improve the margin of its container.
+  function frontier(intervals) {
+    let right = -Infinity;
+    return intervals.sort((a,b)=>a[0]-b[0] || b[1]-a[1]).filter(([,hi])=>{
+      if (hi<=right) return false;
+      right=hi;
+      return true;
+    });
+  }
+
+  function margin(x,intervals) {
+    let best = -Infinity;
+    for (const [l,h] of intervals) best = Math.max(best,Math.min(x-l,h-x));
+    return best;
+  }
+
+  // Common recovery before direction is revealed. For each speed, optimise
+  // over a grid plus both exact reachable endpoints. No per-reply recovery.
+  function search(x,v,time,replies,{dx=.05,dv=.25,tolerance=0,...opts}={}) {
+    const {a,limit} = {...defaults,...opts};
+    if (!Number.isFinite(tolerance) || tolerance<0 || !replies.length || ![dx,dv].every(n=>Number.isFinite(n)&&n>=.001))
+      throw RangeError('Invalid search grid');
+    const speeds = new Set([Math.max(-limit,v-a*time),Math.min(limit,v+a*time),v]);
+    for (let i=-Math.floor(limit/dv);i<=Math.floor(limit/dv);i++) speeds.add(i*dv);
+    const rows = [];
+    for (const speed of speeds) {
+      const span = range(x,v,time,speed,speed,a,limit);
+      if (!span) continue;
+      const sets = replies.map(points=>frontier(windows(points,speed,opts)));
+      const positions = new Set(span);
+      // At fixed velocity the maximum overlap of closed intervals occurs
+      // at a boundary. Include all of them even between adjacent grid points.
+      for (const set of sets) for (const [left,right] of set) {
+        const l=left+tolerance, h=right-tolerance;
+        if (l>h) continue;
+        if (l>=span[0] && l<=span[1]) positions.add(l);
+        if (h>=span[0] && h<=span[1]) positions.add(h);
+      }
+      for (let i=Math.ceil(span[0]/dx);i<=Math.floor(span[1]/dx);i++) positions.add(i*dx);
+      for (const pos of positions) {
+        const margins = sets.map(s=>margin(pos,s));
+        const covered = margins.filter(m=>m>=tolerance-1e-10).length;
+        const worst = Math.min(...margins);
+        const total = margins.reduce((s,m)=>s+(Number.isFinite(m)?m:0),0);
+        rows.push({x:pos,v:speed,margins,covered,worst,total});
+      }
+    }
+    return rows.sort((p,q)=>q.covered-p.covered || q.worst-p.worst || q.total-p.total ||
+      Math.abs(p.v)-Math.abs(q.v) || Math.abs(p.x)-Math.abs(q.x));
+  }
+  return {range,windows,margin,search};
+})();
+if (typeof module !== 'undefined') module.exports = Motion;
+
+// Low-angle solution on the rising side of the range curve. The finite
+// search domain and unimodality assumption are specific to the presets.
+const Flight=(P=>{
+  const D=P.C.halfLength;
+  function flight(origin,height,target,depth,speed,dt=1/360){
+    if(![origin.x,origin.y,height,target,depth,speed,dt].every(Number.isFinite)||
+       origin.y>=0||depth<=0||speed<=0||dt<1/1440||dt>.05)throw RangeError('Invalid trajectory');
+    const yaw=Math.atan2(target-origin.x,depth-origin.y);
+    const length=Math.hypot(target-origin.x,depth-origin.y);
+    const launch=(elevation,step)=>P.integrate({height,speed,elevation,topspin:1600,sidespin:0},{dt:step});
+    const residual=(e,step=1/60)=>launch(e,step).first.s[1]-length;
+    let lo=-10,hi=35;
+    if(residual(hi)<0){
+      // The old 35 degree cutoff can miss a slower ball. Locate the peak
+      // before bisection so that a descending branch cannot hide a root.
+      let a=25,b=60;
+      for(let i=0;i<20;i++){
+        const u=(2*a+b)/3,w=(a+2*b)/3;
+        if(residual(u)<residual(w))a=u;else b=w;
+      }
+      hi=(a+b)/2;
+      if(residual(hi,dt)<-1e-6)return null;
+    }
+    for(let i=0;i<24;i++){
+      const mid=(lo+hi)/2;
+      if(residual(mid)<0)lo=mid;else hi=mid;
+    }
+    let angle=(lo+hi)/2,base=launch(angle,dt);
+    if(Math.abs(base.first.s[1]-length)>1e-5){
+      // Refine the low branch at full resolution when coarse integration
+      // errors are significant close to the range maximum.
+      lo=-10;hi=Math.min(60,angle+.05);
+      if(residual(hi,dt)<0)hi=angle;
+      for(let i=0;i<24;i++){
+        const mid=(lo+hi)/2;
+        if(residual(mid,dt)<0)lo=mid;else hi=mid;
+      }
+      angle=(lo+hi)/2;base=launch(angle,dt);
+    }
+    const shot=P.assess(base,yaw,origin,'rally');
+    if(!shot||Math.hypot(shot.landing[0]-target,shot.landing[1]-depth)>.0001)return null;
+    const points=[];
+    for(const n of base.points){
+      if(!n.after)continue;
+      const [x,y,z]=P.rotate(n.s,yaw,origin);
+      if(Math.abs(y-D)<=.75&&z>=.15&&z<=2.5)points.push([n.t,x,y-D,z]);
+    }
+    return {points,angle,landing:shot.landing,clearance:shot.netClearance};
+  }
+  return flight;
+})(typeof module==='undefined'?TennisPhysics:require('../core.js'));
+if(typeof module!=='undefined')module.exports=Flight;
+
+// Same x axis on both halves. Players are constrained to their respective baselines.
+const Strategy = ((physics,motion,fly)=>{
+  const depth=physics.C.halfLength;
+  const aims=[-3.6,0,3.6], paces=[18,22,26];
+  function compare({pace=20,start=0,cap=4.5,dt=1/360}={}) {
+    if(![pace,start,cap,dt].every(Number.isFinite)||pace<=0||Math.abs(start)>9||
+       cap<0||cap>4.5||dt<1/1440||dt>.05) throw RangeError('Invalid shot options');
+    return aims.map(aim=>{
+      const first=fly({x:4,y:-depth},1.270724395912209,aim,9.5,pace,dt);
+      if(!first) return {aim,status:'miss'};
+      const spans=motion.windows(first.points,0,{cap});
+      const margin=motion.margin(start,spans);
+      const possible=spans.filter(([l,h])=>l<=start && start<=h);
+      const indices=[...new Set([0,Math.floor(possible.length/2),possible.length-1])];
+      const contacts=possible.length?indices.map(i=>{
+        const t=possible[i][2];
+        const [,x,dy,z]=first.points.find(p=>p[0]===t);
+        return {t,x,dy,z};
+      }):[];
+      return {aim,status:contacts.length?'ok':'no-contact',contacts,margin,angle:first.angle,clearance:first.clearance};
+    });
+  }
+
+  function replies(shot,dt=1/360) {
+    if(shot.status!=='ok') return [];
+    return shot.contacts.map(({t,x,dy,z})=>{
+      const balls=[];
+      for(const pace of paces) for(const aim of aims){
+        const r=fly({x,y:-depth-dy},z,aim,9.5,pace,dt);
+        balls.push(r?r.points:null);
+      }
+      return {t,x,dy,z,balls};
+    });
+  }
+
+  // Until the first potential contact, search the exact reachable range for
+  // each speed. If contact hasn't occurred yet, coast at that same speed.
+  // Once the ball is struck, reaction starts at the actual contact time.
+  function solve(cases,{initial=0,reaction=.25,landing=.133,tolerance=.05,dv=.125,dx=.05}={}) {
+    if(!cases.length) return null;
+    if(![initial,reaction,landing,tolerance,dv,dx].every(Number.isFinite)||
+       Math.abs(initial)>4.5||Math.min(reaction,landing,tolerance)<0||dv<.01||dx<.01)
+      throw RangeError('Invalid plan');
+    const time=cases[0].t, n=cases[0].balls.length;
+    if(!n||cases.some((c,i)=>!Number.isFinite(c.t)||c.t<0||i&&c.t<cases[i-1].t||c.balls.length!==n))
+      throw RangeError('Invalid contacts');
+    const active=Array.from({length:n},(_,i)=>cases.some(c=>c.balls[i]!==null));
+    const count=active.filter(Boolean).length;
+    if(!count) return null;
+    const speeds=new Set([initial,Math.max(-4.5,initial-3*time),Math.min(4.5,initial+3*time)]);
+    for(let i=-Math.floor(4.5/dv);i<=Math.floor(4.5/dv);i++)speeds.add(i*dv);
+    let best=null,stop=null;
+    function better(a,b) {
+      if(!b)return true;
+      for(const k of ['covered','worst','total','still','central']){
+        if(a[k]!==b[k])return a[k]>b[k];
+      }
+      return false;
+    }
+    for(const v of speeds) {
+      const span=motion.range(3.4,initial,time,v,v);
+      if(!span)continue;
+      const xs=new Set(span);
+      const sets=cases.map(c=>c.balls.map(points=>{
+        if(points===null)return null;
+        const shift=v*(c.t-time);
+        const windows=motion.windows(points,v,{reaction,landing});
+        // Remove contained intervals. Their signed margins can never be better.
+        windows.sort((p,q)=>p[0]-q[0]||q[1]-p[1]);
+        let last=-Infinity;
+        const kept=[];
+        for(const [l,h] of windows) {
+          if(h<=last)continue;
+          last=h;
+          kept.push([l-shift,h-shift]);
+          if(h-l<2*tolerance)continue;
+          for(const x of [l-shift+tolerance,h-shift-tolerance])
+            if(x>=span[0]&&x<=span[1])xs.add(x);
+        }
+        return kept;
+      }));
+      for(let i=Math.ceil(span[0]/dx);i<=Math.floor(span[1]/dx);i++)xs.add(i*dx);
+      for(const x of xs) {
+        const margins=[];
+        let covered=0,worst=Infinity,total=0;
+        for(let i=0;i<n;i++) {
+          if(!active[i]){margins.push(null);continue}
+          let m=Infinity;
+          for(const row of sets)if(row[i]!==null)m=Math.min(m,motion.margin(x,row[i]));
+          margins.push(m);
+          if(m>=tolerance-1e-10)covered++;
+          worst=Math.min(worst,m);
+          if(Number.isFinite(m))total+=m;
+        }
+        const row={x,v,margins,covered,worst,total,still:-Math.abs(v),central:-Math.abs(x)};
+        if(better(row,best))best=row;
+        if(v===0&&better(row,stop))stop=row;
+      }
+    }
+    return {time,count,best,stop};
+  }
+  // Evaluate a previously chosen plan without re-optimising it for a reply.
+  function inspect(cases,row,time,opts={}) {
+    const events=cases.map(c=>{
+      if(c.t<time) throw RangeError('Plan begins too late');
+      const x=row.x+row.v*(c.t-time);
+      const margins=c.balls.map(ball=>ball===null?null:
+        motion.margin(x,motion.windows(ball,row.v,opts)));
+      return {x,margins};
+    });
+    const margins=events[0].margins.map((_,i)=>{
+      const present=events.map(e=>e.margins[i]).filter(m=>m!==null);
+      return present.length?Math.min(...present):null;
+    });
+    const covered=margins.filter(m=>m!==null&&m>=(opts.tolerance??.05)-1e-10).length;
+    return {...row,margins,events,covered,worst:Math.min(...margins.filter(m=>m!==null)),
+      total:margins.reduce((sum,m)=>sum+(Number.isFinite(m)?m:0),0)};
+  }
+  return {compare,replies,solve,inspect,aims,paces,depth};
+})(typeof module==='undefined'?TennisPhysics:require('../core.js'),
+   typeof module==='undefined'?Motion:require('../dec26/motion.js'),
+   typeof module==='undefined'?Flight:require('./flight.js'));
+if(typeof module!=='undefined')module.exports=Strategy;
+
+// Shared by the tactical worker and the synchronous file:// fallback.
+function computePlan(input,cache){
+  const {pace,start,cap,selected,timing,opts,recover}=input;
+  const key=[pace,start,cap].join('/');
+  if(cache.key!==key){
+    cache.shots=Strategy.compare({pace,start,cap});
+    cache.key=key;
+    cache.replies=[];
+  }
+  const shots=cache.shots;
+  if(!recover||shots[selected].status!=='ok')return {shots};
+  const all=cache.replies[selected]??(cache.replies[selected]=Strategy.replies(shots[selected]));
+  const cases=timing==='first'?all.slice(0,1):timing==='last'?all.slice(-1):all;
+  const solution=Strategy.solve(cases,opts);
+  if(!solution)return {shots};
+  const early=cases.length>1?Strategy.solve(cases.slice(0,1),opts):null;
+  const inspect=row=>row&&Strategy.inspect(cases,row,solution.time,opts);
+  solution.best=inspect(solution.best);
+  solution.stop=inspect(solution.stop);
+  if(early)solution.early=inspect(early.best);
+  // Keep full trajectory samples in the worker.
+  return {shots,solution,early,cases:cases.map(({t,x,dy,z})=>({t,x,dy,z}))};
+}
+</script>
+<script>
+(function(){
+var svg=document.getElementById('court');
+var opponent=document.getElementById('opponent');
+var player=document.getElementById('player');
+var lineBL=document.getElementById('lineBL');
+var lineBR=document.getElementById('lineBR');
+var zone=document.getElementById('zone');
+var bisector=document.getElementById('bisector');
+var ballsBL=Array.prototype.slice.call(document.getElementById('ballsBL').children);
+var ballsBR=Array.prototype.slice.call(document.getElementById('ballsBR').children);
+var btnRally=document.getElementById('btnRally');
+var btnServe=document.getElementById('btnServe');
+var leftSinglesX=80.55,rightSinglesX=204,centerX=142.275;
+var topBaselineY=70,bottomBaselineY=426.55;
+var netY=248.275,bottomServiceLineY=344.275;
+var NET_MARGIN_RALLY=22.5,NET_MARGIN_SERVE=45;
+var VIEW_W=284.55,VIEW_H=496.55;
+var mode='rally';
+var px=130,py=150;
+function norm(x,y){var d=Math.hypot(x,y);return [x/d,y/d];}
+function placeBalls(arr,sx,sy,ex,ey){
+var dx=ex-sx,dy=ey-sy,len=Math.hypot(dx,dy);
+var ux=dx/len,uy=dy/len;
+var startOffset=28,spacing=48;
+for(var i=0;i<arr.length;i++){
+var d=startOffset+i*spacing;
+if(d<len-8){arr[i].setAttribute('cx',sx+ux*d);arr[i].setAttribute('cy',sy+uy*d);arr[i].style.display='';}
+else{arr[i].style.display='none';}
+}
+}
+function exitPoint(u){var t=Infinity;if(u[1]>0)t=Math.min(t,(VIEW_H-py)/u[1]);if(u[0]>0)t=Math.min(t,(VIEW_W-px)/u[0]);if(u[0]<0)t=Math.min(t,(0-px)/u[0]);return [px+u[0]*t,py+u[1]*t];}
+function update(){
+showCoords();
+if(physicalEnabled()){physicalUpdate();return;}
+legacyPrepare();
+// В розыгрыше отступ растёт линейно с расстоянием соперника от сетки: у сетки ×1, на задней линии ×2, дальше — пропорционально
+var NET_MARGIN=mode==='rally'?NET_MARGIN_RALLY*(1+Math.max(0,netY-py)/(netY-topBaselineY)):NET_MARGIN_SERVE;
+var touchY=netY+NET_MARGIN;
+var zoneLeftX,zoneRightX,zoneFarY;
+if(mode==='rally'){zoneLeftX=leftSinglesX;zoneRightX=rightSinglesX;zoneFarY=bottomBaselineY;}
+else{
+if(px<centerX){zoneLeftX=centerX;zoneRightX=rightSinglesX;}else{zoneLeftX=leftSinglesX;zoneRightX=centerX;}
+zoneFarY=bottomServiceLineY;
+}
+var leftPtY=touchY,rightPtY=touchY;
+if(mode==='rally'){if(px<leftSinglesX)leftPtY=bottomBaselineY;if(px>rightSinglesX)rightPtY=bottomBaselineY;}
+var v1=norm(zoneLeftX-px,leftPtY-py);
+var v2=norm(zoneRightX-px,rightPtY-py);
+var bx=v1[0]+v2[0],by=v1[1]+v2[1];
+var bd=Math.hypot(bx,by);bx/=bd;by/=bd;
+var t=(bottomBaselineY-py)/by;
+var plX=px+bx*t,plY=bottomBaselineY;
+plX=Math.max(5,Math.min(VIEW_W-5,plX));
+var eBL=exitPoint(v1),eBR=exitPoint(v2);
+opponent.setAttribute('transform','translate('+px+','+py+')');
+player.setAttribute('transform','translate('+plX+','+plY+')');showCoords((plX-centerX)/15);
+lineBL.setAttribute('d','M '+px+','+py+' L '+eBL[0]+','+eBL[1]);
+lineBR.setAttribute('d','M '+px+','+py+' L '+eBR[0]+','+eBR[1]);
+zone.setAttribute('points',px+','+py+' '+zoneLeftX+','+leftPtY+' '+zoneLeftX+','+zoneFarY+' '+zoneRightX+','+zoneFarY+' '+zoneRightX+','+rightPtY);
+bisector.setAttribute('x1',px);bisector.setAttribute('y1',py);
+bisector.setAttribute('x2',plX);bisector.setAttribute('y2',plY);
+placeBalls(ballsBL,px,py,eBL[0],eBL[1]);
+placeBalls(ballsBR,px,py,eBR[0],eBR[1]);
+}
+function setPos(x,y){
+if(mode==='serve'){px=Math.max(leftSinglesX,Math.min(rightSinglesX,x));py=topBaselineY-10;}
+else{px=Math.max(5,Math.min(VIEW_W-5,x));py=Math.max(5,Math.min(netY-5,y));}
+update();
+}
+function styles(){
+[[btnRally,'rally'],[btnServe,'serve']].forEach(function(p){
+var on=mode===p[1];
+p[0].style.background=on?'#378ADD':'transparent';
+p[0].style.color=on?'#fff':'#cfe0ee';
+p[0].style.borderColor=on?'#378ADD':'rgba(255,255,255,0.35)';
+});
+}
+function setMode(m){
+mode=m;styles();
+if(m==='serve'){px=Math.max(leftSinglesX,Math.min(rightSinglesX,px));py=topBaselineY-10;}
+update();
+}
+function svgPoint(e){
+var r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;
+return [(e.clientX-r.left)/r.width*vb.width,(e.clientY-r.top)/r.height*vb.height];
+}
+// BEGIN PHYSICS UI
+// Inline controller; maintenance source: research/ui.js.
+var physical=document.getElementById('physical');
+var status=document.getElementById('modelStatus');
+var innerLeft=document.getElementById('innerLeft'),innerRight=document.getElementById('innerRight');
+var dots=document.getElementById('landingDots'),geometryPosition=document.getElementById('geometryPosition');
+var risk=document.getElementById('riskWeight'),reaction=document.getElementById('reactionTime'),speed=document.getElementById('playerSpeed');
+var opponentPreset=document.getElementById('opponentPreset'),receiverPreset=document.getElementById('receiverPreset');
+var opponentFields={minHeight:'opponentMinHeight',maxHeight:'opponentMaxHeight',rallyMaxSpeed:'opponentRallySpeed',serveMaxSpeed:'opponentServeSpeed',
+  maxTopspin:'opponentTopspin',maxBackspin:'opponentBackspin',maxSidespin:'opponentSidespin'};
+var receiverFields={reaction:'reactionTime',maxSpeed:'playerSpeed',acceleration:'playerAcceleration',reach:'playerReach',
+  minContactHeight:'contactMinHeight',maxContactHeight:'contactMaxHeight'};
+var opponentPresets={wide:TennisPhysics.DEFAULT_OPPONENT,limited:{minHeight:0.5,maxHeight:2.6,rallyMaxSpeed:32,serveMaxSpeed:40,maxTopspin:1800,maxBackspin:1200,maxSidespin:1500}};
+var receiverPresets={base:TennisPhysics.DEFAULT_RECEIVER,
+  slower:{reaction:0.35,acceleration:2,maxSpeed:3.5,reach:0.6,minContactHeight:0.15,maxContactHeight:2},
+  faster:{reaction:0.2,acceleration:4,maxSpeed:6,reach:0.85,minContactHeight:0.15,maxContactHeight:2.8}};
+function profileInputs(fields,profile,isOpponent){
+  Object.keys(fields).forEach(function(k){document.getElementById(fields[k]).value=String(isOpponent&&k.indexOf('MaxSpeed')>=0?Number((profile[k]*3.6).toFixed(1)):profile[k]);});
+  document.getElementById('reactionValue').textContent=reaction.value;document.getElementById('speedValue').textContent=speed.value;
+}
+function readProfile(fields,isOpponent){var p={};Object.keys(fields).forEach(function(k){
+  var input=document.getElementById(fields[k]);if(typeof input.checkValidity==='function'&&!input.checkValidity())throw Error('Field outside limits');
+  var raw=input.value.trim(),v=raw===''?NaN:Number(raw);
+  p[k]=isOpponent&&k.indexOf('MaxSpeed')>=0?Math.round(v/3.6*1e9)/1e9:v;
+});return isOpponent?TennisPhysics.opponentProfile(p):TennisPhysics.receiverProfile(p);}
+profileInputs(opponentFields,opponentPresets.wide,true);profileInputs(receiverFields,receiverPresets.base,false);
+opponentPreset.value='wide';receiverPreset.value='base';
+var worker=null,workerURL=null,queued=null,inFlight=false,requestId=0,lastResult=null,fallbackCatalogues={};
+function physicalEnabled(){return physical.checked;}
+function legacyPrepare(){
+  requestId++;innerLeft.setAttribute('d','');innerRight.setAttribute('d','');dots.replaceChildren();
+  geometryPosition.style.display='none';document.getElementById('coreLegend').style.display='none';
+  document.getElementById('zoneLegend').lastChild.textContent='учебная зона';
+  status.textContent='Исходная схема: условные отступы от сетки, без расчёта полёта.';
+}
+function screenPoint(s){return [centerX+s[0]*15,netY+s[1]*15];}
+function trackPath(shot){
+  if(!shot)return '';
+  return shot.path.filter(function(n,i){return i%3===0||i===shot.path.length-1;}).map(function(n,i){
+    var p=screenPoint(n);return (i?'L':'M')+p[0].toFixed(2)+','+p[1].toFixed(2);
+  }).join(' ');
+}
+function shotBalls(shot,arr){
+  if(!shot){arr.forEach(function(b){b.style.display='none';});return;}
+  var nodes=shot.path,end=nodes.length-1;
+  arr.forEach(function(b,i){var n=nodes[Math.round((i+1)*end/(arr.length+1))];var p=screenPoint(n);
+    b.setAttribute('cx',p[0]);b.setAttribute('cy',p[1]);b.style.display='';});
+}
+function renderPhysical(data){
+  if(data.id!==requestId||!physical.checked)return;
+  if(data.error){status.textContent='Расчёт недоступен: '+data.error;return;}
+  var r=data.result,pos=data.position;lastResult=data;
+  zone.setAttribute('points','');geometryPosition.style.display='';document.getElementById('coreLegend').style.display='';
+  document.getElementById('zoneLegend').lastChild.textContent='найденные крайние';
+  opponent.setAttribute('transform','translate('+px+','+py+')');
+  lineBL.setAttribute('d',trackPath(r.outer&&r.outer.left));lineBR.setAttribute('d',trackPath(r.outer&&r.outer.right));
+  innerLeft.setAttribute('d',trackPath(r.inner&&r.inner.left));innerRight.setAttribute('d',trackPath(r.inner&&r.inner.right));
+  shotBalls(r.outer&&r.outer.left,ballsBL);shotBalls(r.outer&&r.outer.right,ballsBR);
+  dots.replaceChildren();var bucket=new Map();
+  r.shots.forEach(function(s){var key=Math.round(s.landing[0]*5)+','+Math.round(s.landing[1]*5);
+    if(!bucket.has(key)||s.core)bucket.set(key,s);});
+  var fragment=document.createDocumentFragment();bucket.forEach(function(s){var p=screenPoint(s.landing),d=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    d.setAttribute('cx',p[0]);d.setAttribute('cy',p[1]);d.setAttribute('r','1.1');d.setAttribute('fill',s.core?'#71c9f5':'#fac775');d.setAttribute('opacity','0.25');fragment.appendChild(d);});dots.appendChild(fragment);
+  if(!r.outer){player.style.display='none';bisector.style.display='none';geometryPosition.style.display='none';
+    status.textContent=r.launches===0?'В профиле соперника не осталось исследованных начальных условий для этого режима. Расширь диапазон или выбери другой профиль.':'Допустимые траектории не найдены в заданном наборе. Это не доказывает невозможность удара.';return;}
+  var a=r.outer.left.landing,b=r.outer.right.landing;
+  var u=norm(a[0]-r.origin.x,a[1]-r.origin.y),v=norm(b[0]-r.origin.x,b[1]-r.origin.y);
+  var by=u[1]+v[1],gx=by>1e-9?r.origin.x+(u[0]+v[0])*(TennisPhysics.C.halfLength-r.origin.y)/by:r.origin.x;
+  var geo=screenPoint([gx,TennisPhysics.C.halfLength]);
+  geometryPosition.setAttribute('cx',geo[0]);geometryPosition.setAttribute('cy',geo[1]);
+  bisector.style.display='';bisector.setAttribute('x1',px);bisector.setAttribute('y1',py);bisector.setAttribute('x2',geo[0]);bisector.setAttribute('y2',geo[1]);
+  player.style.display=pos&&pos.x!==null?'':'none';
+  if(pos&&pos.x!==null){var p=screenPoint([pos.x,pos.y]);player.setAttribute('transform','translate('+p[0]+','+p[1]+')');}
+  if(pos&&pos.x!==null)showCoords(pos.x,pos.y);function distance(s){return s?'≈ '+s.landing[1].toFixed(1)+' м':'не найдено';}
+  status.textContent='Ближайшее найденное попадание на боковой от сетки: слева '+distance(r.sideLeft)+', справа '+distance(r.sideRight)+'. '+
+    (!pos||pos.x===null?'При этих параметрах принимающего для части ударов не найдено окно перехвата; позиция не определена.':(pos.outer<0?'С этой глубины все найденные удары перекрыть не удаётся.':'Все найденные удары имеют доступное окно перехвата в модели.'))+
+    (!r.coreCount?' Набор «с запасом» пуст.':'')+
+    (pos&&pos.x!==null&&pos.searchDepth?' Найденная глубина: '+pos.y.toFixed(1)+' м от сетки.':'');
+}
+function calculate(message,catalogues){
+  var bases=catalogues[message.mode]||(catalogues[message.mode]=TennisPhysics.catalogue(message.mode));
+  var key=JSON.stringify([message.mode,message.origin,message.opponent]);
+  var result=catalogues.last&&catalogues.last.key===key?catalogues.last.result:TennisPhysics.generate(message.origin,message.mode,bases,{opponent:message.opponent});
+  catalogues.last={key:key,result:result};
+  var position=TennisPhysics.recommend(result,message.options);
+  // Full flight catalogues stay in the worker. Transfer only what the SVG draws.
+  // Never modify the cached research result: receiver settings reuse that result.
+  function boundary(shot){return shot?{landing:shot.landing.slice(0,2),path:shot.base.points.slice(0,shot.base.first.index+1).map(function(n){
+    return TennisPhysics.rotate(n.s,shot.yaw,shot.origin).slice(0,2);
+  })}:null;}
+  function pair(p){return p?{left:boundary(p.left),right:boundary(p.right)}:null;}
+  function side(s){return s?{landing:s.landing.slice(0,2)}:null;}
+  var bucket=new Map();result.shots.forEach(function(s){var key=Math.round(s.landing[0]*5)+','+Math.round(s.landing[1]*5);
+    if(!bucket.has(key)||s.core)bucket.set(key,{landing:s.landing.slice(0,2),core:s.core});});
+  var view={origin:result.origin,launches:result.launches,outer:pair(result.outer),inner:pair(result.inner),
+    shots:Array.from(bucket.values()),coreCount:result.core.length,sideLeft:side(result.sideLeft),sideRight:side(result.sideRight)};
+  return {id:message.id,result:view,position:position};
+}
+function pump(){
+  if(inFlight||!queued)return;var message=queued;queued=null;inFlight=true;
+  if(worker){worker.postMessage(message);return;}
+  setTimeout(function(){try{renderPhysical(calculate(message,fallbackCatalogues));}catch(e){renderPhysical({id:message.id,error:e.message});}inFlight=false;pump();},0);
+}
+function physicalUpdate(){showCoords();
+  requestId++;var id=requestId;
+  opponent.setAttribute('transform','translate('+px+','+py+')');
+  // Never leave old trajectories/position under a new opponent while a calculation is pending.
+  [lineBL,lineBR,innerLeft,innerRight].forEach(function(p){p.setAttribute('d','');});dots.replaceChildren();zone.setAttribute('points','');
+  ballsBL.concat(ballsBR).forEach(function(b){b.style.display='none';});player.style.display='none';bisector.style.display='none';geometryPosition.style.display='none';
+  status.textContent='Рассчитываю траектории…';
+  try{
+    var opponentProfile=readProfile(opponentFields,true),receiverProfile=readProfile(receiverFields,false);
+    queued={id:id,mode:mode,origin:{x:(px-centerX)/15,y:(py-netY)/15},opponent:opponentProfile,
+      options:Object.assign({extremeWeight:Number(risk.value)/100,searchDepth:document.getElementById('searchDepth').checked},receiverProfile)};
+  }catch(e){queued=null;status.textContent='Проверь профили: нужны числовые значения в указанных пределах, нижняя высота не должна превышать верхнюю.';return;}
+  pump();
+}
+try {
+  if(window.Worker){
+    var source=document.getElementById('physics-core').textContent+'\n'+calculate.toString()+
+      '\nconst catalogues={};self.onmessage=function(e){try{self.postMessage(calculate(e.data,catalogues));}catch(error){self.postMessage({id:e.data.id,error:error.message});}};';
+    workerURL=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));worker=new Worker(workerURL);
+    worker.onmessage=function(e){inFlight=false;renderPhysical(e.data);pump();};
+    worker.onerror=function(){worker.terminate();worker=null;inFlight=false;status.textContent='Переключаю способ расчёта…';if(physicalEnabled())physicalUpdate();};
+  }
+}catch(e){worker=null;}
+physical.addEventListener('change',function(){player.style.display='';bisector.style.display='';update();});
+document.getElementById('searchDepth').addEventListener('change',function(){if(physicalEnabled())physicalUpdate();});
+[[risk,'riskValue','%'],[reaction,'reactionValue',''],[speed,'speedValue','']].forEach(function(p){p[0].addEventListener('input',function(){
+  document.getElementById(p[1]).textContent=p[0].value+p[2];if(p[0]!==risk)receiverPreset.value='custom';if(physicalEnabled())physicalUpdate();});});
+[[opponentPreset,opponentFields,opponentPresets,true],[receiverPreset,receiverFields,receiverPresets,false]].forEach(function(group){
+  group[0].addEventListener('change',function(){if(group[2][group[0].value])profileInputs(group[1],group[2][group[0].value],group[3]);if(physicalEnabled())physicalUpdate();});
+  Object.keys(group[1]).forEach(function(k){document.getElementById(group[1][k]).addEventListener('change',function(){group[0].value='custom';if(physicalEnabled())physicalUpdate();});});
+});
+window.addEventListener('pagehide',function(){if(workerURL)URL.revokeObjectURL(workerURL);});
+var dragging=false;
+svg.addEventListener('pointerdown',function(e){if(attacking())return;dragging=true;if(svg.setPointerCapture)svg.setPointerCapture(e.pointerId);var p=svgPoint(e);setPos(p[0],p[1]);e.preventDefault();});
+svg.addEventListener('pointermove',function(e){if(attacking()||!dragging)return;var p=svgPoint(e);setPos(p[0],p[1]);e.preventDefault();});
+svg.addEventListener('pointerup',function(){dragging=false;});
+svg.addEventListener('pointercancel',function(){dragging=false;});
+btnRally.addEventListener('click',function(){setMode('rally');});
+btnServe.addEventListener('click',function(){setMode('serve');});
+// Shares the v11 court and receiving controller. Tactical inputs are independent.
+const el=id=>document.getElementById(id);
+const num=id=>Number(el(id).value);
+const fmt=n=>n.toFixed(2).replace('.',',');
+const signed=n=>Number.isFinite(n)?(n>=-1e-10?'+':'-')+fmt(Math.abs(n)):'нет';
+const place=x=>Math.abs(x)<.005?'по центру':fmt(Math.abs(x))+' м '+(x<0?'левее':'правее')+' центра';
+const press=(id,active)=>el(id).setAttribute('aria-pressed',String(active));
+const tabs=['angles','position','shot','recover'], names=['Кросс','Центр','Линия'];
+const choices=['cross','middle','line'];
+let page='angles', selected=1, plan='free', cell=0, generation=0;
+let solution,backend=null,busy=false,pending=null,backendDisabled=false;
+const localCache={};
+function receive(data){
+  if(data.version!==generation)return;
+  if(data.error){el('message').textContent='Ошибка расчёта. '+data.error;return}
+  refresh(data.result);
+}
+function run(){
+  if(busy||!pending)return;
+  const task=pending;
+  pending=null;
+  if(!backend&&!backendDisabled&&window.Worker){
+    let url;
+    try{
+      const source=el('physics-core').textContent+'\n'+el('tactics-core').textContent+
+        '\nconst cache={};self.onmessage=({data})=>{const {version,input}=data;try{self.postMessage({version,result:computePlan(input,cache)})}catch(e){self.postMessage({version,error:e.message})}};';
+      url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+      backend=new Worker(url);
+      backend.onmessage=e=>{busy=false;receive(e.data);run()};
+      backend.onerror=()=>{
+        backend.terminate();backend=null;backendDisabled=true;busy=false;pending=null;
+        if(attacking())schedule();
+      };
+    }catch{backendDisabled=true}
+    finally{if(url)URL.revokeObjectURL(url)}
+  }
+  if(backend){busy=true;backend.postMessage(task);return}
+  try{receive({version:task.version,result:computePlan(task.input,localCache)})}
+  catch(e){receive({version:task.version,error:e.message})}
+}
+const attacking=()=>page==='shot'||page==='recover';
+const xAt=x=>centerX+15*x, yAt=y=>netY-15*y;
+const dot=(x,y,color,r=4)=>'<circle cx="'+xAt(x)+'" cy="'+yAt(y)+'" r="'+r+'" fill="'+color+'" stroke="#0b2031" stroke-width="1.1"/>';
+const line=(x,y,u,w,color,dash=false)=>'<path d="M'+xAt(x)+' '+yAt(y)+' L'+xAt(u)+' '+yAt(w)+'" stroke="'+color+'" stroke-width="1.8" '+(dash?'stroke-dasharray="5 3"':'')+'/>';
+function showCoords(x,y){
+  el('coords').innerHTML='Удар · '+place((px-centerX)/15)+'<br>'+fmt((netY-py)/15)+' м от сетки'+
+    (x===undefined?'':'<p><strong>Твоя позиция · '+place(x)+'</strong>'+(y===undefined?'':'<br>'+fmt(y)+' м от сетки')+'</p>');
+}
+svg.addEventListener('keydown',e=>{
+  if(attacking())return;
+  const step=e.shiftKey?15:1.5;
+  const delta={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[e.key];
+  if(delta){e.preventDefault();setPos(px+delta[0],py+delta[1]);}
+});
+function switchPage(next){
+  page=next;dragging=false;generation++;pending=null;
+  tabs.forEach(id=>press(id,id===page));
+  const attack=attacking(),recover=page==='recover';
+  el('receive').hidden=el('oldKey').hidden=attack;
+  el('attack').hidden=el('newKey').hidden=!attack;
+  el('receivingLayer').style.display=attack?'none':'';
+  el('tactical').innerHTML='';
+  svg.style.touchAction=attack?'pan-y':'none';
+  svg.setAttribute('aria-label',attack?'Схема твоего удара снизу вверх':'Перемещай соперника стрелками по корту');
+  el('profiles').hidden=page!=='position';
+  el('comparison').hidden=recover;
+  el('plans').hidden=el('movement').hidden=!recover;
+  physical.checked=page==='position';
+  if(attack){
+    requestId++;queued=null;
+    el('attackTitle').textContent=recover?'Успеешь к ответу?':'Куда направить мяч?';
+    schedule();
+  }else{
+    el('heading').textContent=physical.checked?'Перехват по времени':'Биссектриса угла';
+    player.style.display=bisector.style.display='';
+    update();
+  }
+}
+function schedule(){
+  if(!attacking())return;
+  pending=null;const version=++generation;
+  choices.forEach((id,i)=>press(id,i===selected));
+  for(const id of ['targets','summary','report','tactical'])el(id).innerHTML='';
+  el('newKey').textContent='';
+  el('buttons').hidden=true;
+  el('message').textContent='Рассчитываю…';
+  el('next').disabled=true;
+  setTimeout(()=>{
+    if(version!==generation)return;
+    const opts={initial:num('initial'),reaction:num('reaction'),landing:num('landing'),tolerance:num('tolerance')};
+    pending={version,input:{pace:num('pace'),start:num('start'),cap:num('cap'),selected,timing:el('timing').value,opts,recover:page==='recover'}};
+    run();
+  },0);
+}
+function draw(shot,contact,row,index){
+  const d=Strategy.depth;
+  let s=dot(3.4,-d,'white',5)+dot(num('start'),d,'#ff817b',5);
+  if(shot.status!=='miss'){
+    s+=line(4,-d,shot.aim,9.5,'#fff')+dot(shot.aim,9.5,'white',3);
+  }
+  if(contact){
+    s+=line(shot.aim,9.5,contact.x,d+contact.dy,'#fff')+dot(contact.x,d+contact.dy,'#ffc16e');
+  }
+  if(row){
+    const x=row.x+row.v*(contact.t-solution.time);
+    const aim=Strategy.aims[index%3];
+    const end=contact.x+(aim-contact.x)*(2*d+contact.dy)/(d+contact.dy+9.5);
+    s+=line(contact.x,d+contact.dy,end,-d,'#ccf56b',true)+dot(aim,-9.5,'#ccf56b',3);
+    s+=dot(x,-d,'#ccf56b',5);
+    if(row.v){
+      const tip=x+.65*row.v, back=tip-.25*Math.sign(row.v);
+      s+=line(x,-d+1,tip,-d+1,'#ccf56b')+line(tip,-d+1,back,-d+.8,'#ccf56b')+
+         line(tip,-d+1,back,-d+1.2,'#ccf56b');
+    }
+  }
+  el('tactical').innerHTML=s;
+  el('newKey').textContent='Белый круг - ты, красный - соперник на старте.'+
+    (contact?' Оранжевый - контакт.':'')+(row?' Зелёный - твоя позиция к этому контакту. Пунктир - ответ.':'');
+}
+function refresh({shots,solution:result,early,cases}){
+  solution=result;
+  const tolerance=num('tolerance');
+  const shot=shots[selected], ok=shot.status==='ok';
+  draw(shot,shot.contacts?.[0]);
+  el('message').textContent=shot.status==='miss'?'Не найден удар с такой скоростью на заданную глубину. Измени скорость или цель.':
+    !ok?'Соперник не успевает в этой модели. На корте он может выйти вперёд или сыграть с лёта.':
+    'Соперник достаёт мяч. Первый доступный контакт через '+fmt(shot.contacts[0].t)+' с.';
+  if(page==='shot'){
+    el('next').disabled=!ok;
+    el('targets').innerHTML='<table><thead><tr><th>Цель</th><th>Угол</th><th>Зазор</th><th>Запас</th></tr></thead><tbody>'+
+      shots.map((a,i)=>'<tr><th>'+(i===selected?'<strong>'+names[i]+'</strong>':names[i])+'</th>'+
+        (a.status==='miss'?'<td colspan="3">Нет удара</td>':'<td>'+a.angle.toFixed(1).replace('.',',')+'°</td><td>'+Math.round(a.clearance*100)+' см</td><td>'+signed(a.margin)+'</td>')+'</tr>').join('')+
+        '</tbody></table><p class="note">Запас соперника в метрах по стартовой позиции. Минус показывает, сколько не хватило. Угол вылета измерен от горизонтали. Зазор - наименьшее расстояние от поверхности мяча до троса или опор около сетки.</p>';
+    return;
+  }
+  if(!ok)return;
+  if(!solution){el('summary').textContent='Не нашлось ответов с указанными параметрами.';return}
+  el('buttons').hidden=false;
+  el('stop').disabled=!solution.stop;
+  el('early').hidden=!early;
+  if(early){
+    el('early').textContent='На ранний · '+solution.early.covered+' из '+solution.count;
+  }
+  if((!solution.stop&&plan==='stop')||(!early&&plan==='early'))plan='free';
+  el('free').textContent='Свободно · '+solution.best.covered+' из '+solution.count;
+  el('stop').textContent=solution.stop?'Стоп · '+solution.stop.covered+' из '+solution.count:'Стоп недоступен';
+  const show=()=>{
+    press('free',plan==='free');press('stop',plan==='stop');
+    press('early',plan==='early');
+    const row=plan==='free'?solution.best:solution[plan];
+    const speed=Math.abs(row.v)<1e-9?'остановка':fmt(Math.abs(row.v))+' м/с '+(row.v<0?'влево':'вправо');
+    el('summary').innerHTML='<p>Через '+fmt(solution.time)+' с · <strong>'+place(row.x)+'</strong>, '+speed+'.</p>';
+    if(plan==='early')el('summary').innerHTML+='<p class="note">При одном раннем контакте этот план покрывал '+early.best.covered+' из '+early.count+'. Вверху показан результат того же плана на всех выбранных моментах.</p>';
+    let html='<table><thead><tr><th>км/ч</th><th>Влево</th><th>Центр</th><th>Вправо</th></tr></thead><tbody>';
+    for(let j=0;j<3;j++){
+      html+='<tr><th>'+(Strategy.paces[j]*3.6).toFixed(1).replace('.',',')+'</th>';
+      for(let k=0;k<3;k++){
+        const i=j*3+k,m=row.margins[i];
+        html+=m===null?'<td>-</td>':'<td><button id="ball'+i+'" class="'+(m>=tolerance-1e-10?'ok':'low')+'">'+signed(m)+'</button></td>';
+      }
+      html+='</tr>';
+    }
+    el('report').innerHTML=html+'</tbody></table><p id="example"></p><div id="events" class="row"></div><p class="note" id="detail"></p><p class="note">Выбери ячейку. Число - худший запас в метрах. Зелёный - порог выдержан. Прочерк - траектория не найдена. Сравнивай планы для одного и того же удара.</p>';
+    function pick(i){
+      cell=i;
+      let worst=Infinity,witness=-1,available=0;
+      let eventButtons='';
+      for(let j=0;j<cases.length;j++){
+        const m=row.events[j].margins[i];
+        if(m!==null){
+          available++;
+          if(m<worst){worst=m;witness=j}
+        }
+        eventButtons+='<button id="time'+j+'"'+(m===null?' disabled':'')+'>'+fmt(cases[j].t)+' с<br>'+(m===null?'-':signed(m)+' м')+'</button>';
+      }
+      row.margins.forEach((m,k)=>{if(m!==null)press('ball'+k,k===i)});
+      el('events').innerHTML=eventButtons;
+      el('example').textContent='Ответ найден в '+available+' из '+cases.length+' проверенных моментов. Выбери момент контакта.';
+      function display(j){
+        cases.forEach((_,k)=>press('time'+k,k===j));
+        draw(shot,cases[j],row,i);
+        el('detail').textContent=(j===witness?'Минимальный запас. ':'')+'К этому моменту ты '+place(row.events[j].x)+'. Высота мяча у соперника '+fmt(cases[j].z)+' м.';
+      }
+      cases.forEach((c,j)=>{if(row.events[j].margins[i]!==null)el('time'+j).onclick=()=>display(j)});
+      display(witness);
+    }
+    row.margins.forEach((m,i)=>{if(m!==null)el('ball'+i).onclick=()=>pick(i)});
+    pick(row.margins[cell]===null?row.margins.findIndex(m=>m!==null):cell);
+  };
+  for(const id of ['free','early','stop'])el(id).onclick=()=>{plan=id;show()};
+  show();
+}
+tabs.forEach(id=>el(id).onclick=()=>switchPage(id));
+choices.forEach((id,i)=>el(id).onclick=()=>{selected=i;schedule()});
+el('next').onclick=()=>switchPage('recover');
+function preset(run){
+  for(const [id,value] of Object.entries({pace:20,start:0,cap:4.5,initial:run?3:0,
+    reaction:'.25',landing:'.133',tolerance:'.05',timing:'all'}))el(id).value=String(value);
+  plan='free';selected=run?0:1;cell=run?4:0;
+  schedule();
+}
+el('exampleRun').onclick=()=>preset(true);
+el('resetRun').onclick=()=>preset(false);
+el('attack').onchange=schedule;
+styles();
+switchPage('angles');
+
+})();
+</script>
+</body></html>

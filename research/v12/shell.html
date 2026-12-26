@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2031">
+<title>Теннисные углы · v12</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:#0b2031;color:#f4f8fc;font:16px/1.42 system-ui,sans-serif}
+main{max-width:948px;margin:auto;padding:18px 20px 36px}
+header,nav,.row,.modes{display:flex;align-items:center;gap:8px}
+header,.row{justify-content:space-between}
+h1{font-size:clamp(22px,4vw,31px);letter-spacing:-.045em;margin:0}
+small,summary{color:#b2cedf}header small{letter-spacing:.09em;font-weight:700;font-size:11px}
+button,input,select{font:inherit;color:inherit;accent-color:#ccf56b}
+button,select{background:#183850;border:1px solid #315067;border-radius:10px;padding:10px;cursor:pointer}
+button:focus-visible,select:focus-visible,svg:focus-visible{outline:3px solid #f6bf75}
+nav{margin:16px 0;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{font-weight:650}
+button[aria-pressed=true]{background:#ccf56b;border-color:#ccf56b;color:#102b30}
+.grid{display:grid;grid-template-columns:44% 1fr;gap:24px}
+section,aside,label{min-width:0}
+svg{background:#0b3d68;display:block;max-width:100%;width:min(100%,44svh);margin:auto;border-radius:18px;touch-action:none}
+#tactical{pointer-events:none}
+.legend,.caption{font-size:13px;color:#b2cedf;text-align:center;margin:9px auto}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 12px}
+.dot,.bar{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.bar{background:#fac775;height:4px}
+p{margin:6px 0 14px}
+h2{font-size:21px;line-height:1.15;margin:0 0 10px}
+.card,details{background:#112e43;padding:16px;border-radius:16px;margin:0 0 12px}
+.modes button,.row button{flex:1}
+.modes,.row{margin-bottom:10px}
+.model-status,#message,details,.note{font-size:14px;color:#c4dbe9}
+.model-status{margin-top:12px}
+summary{font-weight:650;cursor:pointer}
+fieldset{min-width:0;border:1px solid #426077;border-radius:10px;margin:10px 0;padding:8px}
+label{display:block;font-size:14px;margin:8px 0}
+select{width:100%;font-size:16px;padding:8px 5px;margin-top:3px}
+input[type=number]{background:#0b2031;border:1px solid #426077;width:80px;padding:5px;border-radius:6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+strong{color:#ccf56b}
+table{table-layout:fixed;width:100%;font-size:14px;margin:10px 0;border-spacing:4px;text-align:center;font-variant-numeric:tabular-nums}
+th{color:#bed6e5;font-weight:500}
+td{padding:6px 0}
+td button{width:100%;font-size:14px;padding:10px 1px}
+td button.ok{background:#225a50;color:#d4ffdd}
+td button.low{background:#533e40;color:#ffdcc1}
+td button[aria-pressed=true]{outline:2px solid white;outline-offset:1px}
+#choices button{font-size:14px;padding:9px 2px}
+#buttons{display:flex;gap:5px;flex-wrap:wrap}
+#buttons button{flex:1;font-size:14px;padding:10px 4px;min-width:0} #events button{padding:8px 2px;font-size:14px}button:disabled{opacity:.55;cursor:default}
+@media(max-width:690px){
+main{padding:12px 12px 28px}header small{font-size:10px}
+.grid{display:block}nav{grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+nav button{padding:8px;font-size:14px}svg{width:min(100%,25svh);min-width:155px}
+.card,details{padding:12px}.legend,.caption{font-size:12px}h2{font-size:18px}
+}
+</style></head>
+<body><main>
+<header><h1>Теннисные углы</h1><small>V12 · ТЕСТ</small></header>
+<nav aria-label="Режим">
+<button id="angles">Геометрия</button><button id="position">Позиция</button>
+<button id="shot">Мой удар</button><button id="recover">Возврат в позицию</button>
+</nav>
+<div class="grid"><section>
+<!--COURT-->
+<div id="oldKey"><!--LEGEND--></div>
+<div id="newKey" class="caption" hidden></div>
+</section><aside>
+<div id="receive">
+<div class="card">
+<h2 id="heading">Откуда бьёт соперник?</h2>
+<p class="note">Перетащи красную ракетку или нажми на корт. С клавиатуры используй стрелки.</p>
+<div class="modes"><button id="btnRally">Розыгрыш</button><button id="btnServe">Подача</button></div>
+<input id="physical" type="checkbox" hidden>
+<div id="coords"></div>
+<div class="model-status" id="modelStatus" role="status" aria-live="polite"></div>
+</div>
+<div id="profiles" hidden><!--PROFILES--></div>
+</div>
+<div id="attack" hidden>
+<div class="card">
+<h2 id="attackTitle">Куда направить мяч?</h2>
+<p class="note">Ты внизу. Бьёшь с задней линии в 4 м правее центра. Цели на глубине 9,5 м.</p>
+<div class="row" id="choices"><button id="cross">Кросс</button><button id="middle">Центр</button><button id="line">По линии</button></div>
+<div class="pair">
+<label>Мяч, км/ч<select id="pace"><option value="20">72</option><option value="18">64,8</option><option value="22">79,2</option></select></label>
+<label>Соперник<select id="start"><option value="0">Центр</option><option value="-2">2 м влево</option><option value="2">2 м вправо</option></select></label>
+</div>
+<div id="message" role="status"></div>
+<div id="comparison"><div id="targets"></div><button id="next">Проверить возврат в позицию</button></div>
+<div id="plans" hidden>
+<label>Моё движение при ударе<select id="initial"><option value="0">Стою</option><option value="1.5">Вправо 1,5 м/с</option><option value="3">Вправо 3 м/с</option><option value="-1.5">Влево 1,5 м/с</option></select></label>
+<div class="row"><button id="exampleRun">Пример · бег за боковую</button><button id="resetRun">Сбросить</button></div>
+<div id="summary"></div>
+<div class="row" id="buttons"><button id="free">Свободно</button><button id="early">Ранний</button><button id="stop">Остановка</button></div>
+<div id="report"></div>
+</div></div>
+<details><summary>Параметры движения</summary>
+<label>Предел скорости соперника при ударе<select id="cap"><option value="4.5">4,5 м/с</option><option value="1.5">1,5 м/с</option><option value="0">Полная остановка</option></select></label>
+<div id="movement">
+<div class="pair">
+<label>Реакция<select id="reaction"><option value=".25">250 мс</option><option value=".177">177 мс</option><option value=".32">320 мс</option></select></label>
+<label>Приземление<select id="landing"><option value=".133">133 мс</option><option value=".25">250 мс</option><option value=".32">320 мс</option></select></label>
+</div>
+<label>Запас по позиции<select id="tolerance"><option value=".05">5 см</option><option value="0">0 см</option><option value=".15">15 см</option></select></label>
+<label>Момент удара соперника<select id="timing"><option value="all">До трёх моментов</option><option value="first">Только ранний</option><option value="last">Только поздний</option></select></label>
+</div>
+</details>
+<details><summary>Что учитывает расчёт</summary>
+<p>В этих двух режимах оба движутся вдоль задних линий. Корпус в начале на 3,4 м правее центра, контакт на высоте 1,27 м. Верхнее вращение 1600 об/мин. Перехват после отскока на высоте 0,15-2,5 м в радиусе 75 см. Максимум бега 4,5 м/с, ускорение и торможение 3 м/с².</p>
+<p>Соперник стартует из покоя с задержкой 250 мс. Для тебя после его удара отсчёт реакции и приземления начинается одновременно. До более позднего события сохраняешь скорость, к следующему контакту снижаешь её до 1,5 м/с или меньше.</p>
+<p>До первого возможного ответа выбираем одну позицию и скорость. Если соперник медлит, сохраняем скорость. Каждый вариант учитываем один раз, только если успеваешь при каждом проверенном моменте, когда такой ответ найден. «Свободно» допускает любую достижимую скорость. «На ранний» выбирает план только для раннего контакта, затем проверяет его на всех выбранных моментах. «Стоп» требует остановки к первому из них. В примере «Бег за боковую» попробуй кросс, затем сравни результат при раннем и позднем ответе. При равном счёте предпочитаем больший худший запас. Это условная оценка для выбранных целей. Она не показывает вероятность выигрыша.</p>
+<p>Параметры раздела «Позиция» здесь не применяются. Сила ответа не зависит от баланса, движение вперёд и удары с лёта исключены.</p>
+</details>
+</div>
+</aside></div></main>
+<!--SCRIPTS-->
+</body></html>
