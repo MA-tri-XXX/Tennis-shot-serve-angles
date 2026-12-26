@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Теннисные углы | Возвращение после удара</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#123932;background:#f4f5ee;font:16px/1.45 system-ui,sans-serif}
+main{max-width:970px;margin:auto;padding:24px}h1{font-size:clamp(26px,5vw,42px);line-height:1.1;letter-spacing:-.04em;margin:8px 0}
+small{letter-spacing:.1em;font-weight:700;color:#376952}p{margin:10px 0 18px}
+.layout{display:grid;grid-template-columns:36% 1fr;gap:24px}section,aside{min-width:0}
+svg{display:block;width:100%;background:#103f39;border-radius:18px}
+form,.box,details{padding:17px;background:white;border-radius:16px;margin-bottom:14px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-size:14px;font-weight:600;min-width:0}
+select{width:100%;font:inherit;font-size:16px;padding:8px 4px;color:#123932;background:#f4f5ee;border:1px solid #c1d4cb;border-radius:7px;margin-top:5px}
+h2{font-size:20px;margin:0 0 6px}table{width:100%;text-align:center;font-size:14px;border-spacing:4px;table-layout:fixed}
+td{padding:8px 0;border-radius:6px;background:#f1f2ec}td.yes{background:#d5f2dc;color:#164631}td.no{background:#ffe6d8;color:#743617}
+summary{cursor:pointer;font-weight:600}.key,details{font-size:14px}.key{margin-top:10px}strong{font-variant-numeric:tabular-nums}
+@media(max-width:660px){main{padding:14px}.layout{display:flex;flex-direction:column;gap:0}aside{display:contents}form{order:-2}section{order:-1}svg{max-height:360px}label{font-size:13px}select{font-size:16px}form{padding:12px;gap:8px}}
+td{padding:0}button{cursor:pointer;background:none;border:none;color:inherit;font:inherit;padding:10px 0;width:100%;border-radius:6px}button[aria-pressed=true]{outline:2px solid #153d34}
+</style>
+<main>
+<small>ТЕННИСНЫЕ УГЛЫ / ЭКСПЕРИМЕНТ</small>
+<h1>Успеешь сменить направление?</h1>
+<p>Ты бьёшь справа от центра у задней линии. Сравни, какие мячи достанешь, если к ответу соперника остановишься или продолжишь движение.</p>
+<div class="layout">
+<section>
+<svg viewBox="0 0 300 540" role="img" aria-label="Корт сверху. Ты внизу. Пунктиром показан выбранный ответ.">
+<rect x="68" y="32.3" width="164" height="475.4" fill="#276c5c"/>
+<path d="M68 32.3H232V507.7H68Z M68 142H232 M68 398H232 M150 142V398 M150 32v6 M150 508v-6" stroke="white" stroke-width="1.7" fill="none"/>
+<path d="M48 270H252" stroke="#a4d9c7" stroke-width="4"/>
+<g fill="white" text-anchor="middle" font-size="12"><text x="150" y="20">Соперник</text><text x="150" y="531">Ты</text></g>
+<g id="drawing"></g></svg>
+<p class="key">Белый круг - старт корпуса. Жёлтый - положение к ответу. Стрелка показывает скорость. Пунктир - выбранная траектория сверху.</p>
+</section>
+<aside>
+<form id="controls">
+<label>Твой удар<select id="aim"><option value="0">В центр</option><option value="-3.6">Кросс</option><option value="3.6">По линии</option></select></label>
+<label>Твой мяч, км/ч<select id="pace"><option value="20">72</option><option value="22">79,2</option><option value="18">64,8</option></select></label>
+<label>Бег при ударе, м/с<select id="initial"><option value="0">Стоишь</option><option value="1.5">Вправо 1,5</option><option value="3">Вправо 3</option><option value="-1.5">Влево 1,5</option></select></label>
+<label>Соперник при контакте<select id="cap"><option value="4.5">До 4,5 м/с</option><option value="1.5">До 1,5 м/с</option><option value="0">Остановка</option></select></label>
+<label>Твоя реакция<select id="reaction"><option value=".25">250 мс</option><option value=".177">177 мс</option><option value=".32">320 мс</option></select></label>
+<label>Приземление<select id="landing"><option value=".133">133 мс</option><option value=".25">250 мс</option><option value=".32">320 мс</option></select></label>
+<label style="grid-column:1/-1">Минимальный боковой запас<select id="tolerance"><option value="0">0 см</option><option value=".05">5 см</option><option value=".15">15 см</option></select></label>
+</form>
+<div class="box" aria-live="polite" id="result"></div>
+<details><summary>Как читать расчёт</summary>
+<p>Оба игрока двигаются только вдоль задней линии. Старт корпуса на 3,4 м правее центра, контакт на 4 м, соперник в центре. Мячи летят с верхним вращением 1600 об/мин на глубину 9,5 м. Соперник отвечает после отскока в один из первых доступных моментов. Движение до его удара начинается сразу.</p>
+<p>Выбор позиции и скорости один для всех направлений ответа. Сначала ищем максимум доступных мячей, при равенстве улучшаем худший боковой запас. В таблице можно выбрать мяч, чтобы увидеть его на корте. Зелёным отмечены мячи с выбранным запасом. Плюс показывает запас в метрах по стартовой позиции, минус - сколько не хватило. Прочерк означает, что траектория не найдена.</p>
+<p>После удара соперника ты движешься по инерции до более позднего из двух событий - реакции и приземления. Затем можно тормозить или ускоряться до 3 м/с². Предел бега 4,5 м/с, у тебя при следующем контакте до 1,5 м/с. Радиус досягаемости 75 см. Время дано от удара соперника.</p>
+<p>Это сравнение сценариев. Число доступных мячей не даёт вероятность выигрыша. Удар с лёта, движение вперёд, техника замаха и влияние баланса на силу ответа здесь не учтены.</p></details>
+</aside></div></main>
+<script src="../core.js"></script>
+<script src="motion.js"></script>
+<script src="rally.js"></script>
+<script src="lab.js"></script>
+</html>

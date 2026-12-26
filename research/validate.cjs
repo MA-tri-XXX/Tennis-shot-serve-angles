@@ -22,7 +22,7 @@ for(const height of [.5,1.2,3])for(const sidespin of [-1500,0,1500]){
 const results=[];const catalogue={rally:P.catalogue('rally'),serve:P.catalogue('serve')};
 for(const [mode,x,y] of [['rally',0,-11.885],['rally',-3,-6],['rally',3,-6],['rally',-8.5,-.5],['rally',8.5,-.5],['rally',0,-.34],['serve',-1,-12.55],['serve',1,-12.55]]){
   const start=performance.now(),r=P.generate({x,y},mode,catalogue[mode]),p=P.recommend(r);
-  assert.ok(r.shots.length&&p);assert.ok(!JSON.stringify(p).includes('null')||p.x===null||!p.hasCore);
+  assert.ok(r.shots.length);require('./check-position.cjs')(p,r.shots.length,r.core.length>0);
   results.push({mode,x,y,shots:r.shots.length,core:r.core.length,sideLeftM:r.sideLeft?.landing[1]??null,sideRightM:r.sideRight?.landing[1]??null,
     leftBearing:r.outer.left.bearing,rightBearing:r.outer.right.bearing,aroundPostShots:r.shots.filter(s=>s.crossing.aroundPost).length,
     position:p,elapsedMs:performance.now()-start});
